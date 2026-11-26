@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vınn Kurye — Canlı Saha Operasyonu</title>
+  <title>Vınn Kurye — Şifreli Operasyon & Canlı Senkron</title>
   <style>
     :root {
       --vinn-turuncu: #F77F00;
@@ -45,7 +45,6 @@
       gap: 10px;
       font-weight: 800;
       font-size: 1.25rem;
-      letter-spacing: 0.5px;
     }
 
     .marka-rozet {
@@ -54,30 +53,6 @@
       padding: 4px 10px;
       border-radius: 6px;
       font-size: 0.8rem;
-    }
-
-    .rol-grubu {
-      display: flex;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 4px;
-      border-radius: 8px;
-    }
-
-    .rol-btn {
-      background: transparent;
-      color: #E5E7EB;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .rol-btn.aktif {
-      background: var(--vinn-turuncu);
-      color: #fff;
     }
 
     .ust-aksiyonlar {
@@ -95,6 +70,17 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
+    }
+
+    .btn-kilitle {
+      background: #374151;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
     }
 
     .btn-indir {
@@ -118,18 +104,51 @@
       font-size: 0.82rem;
     }
 
-    .btn-sifirla:hover {
-      background: #EF4444;
-      color: #fff;
+    .giris-kapsayici {
+      max-width: 440px;
+      margin: 40px auto;
+      padding: 0 16px;
     }
 
-    .oda-bar {
+    .giris-kart {
+      background: var(--kart);
+      border: 1px solid var(--sinir);
+      border-top: 4px solid var(--vinn-turuncu);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .rol-secim-satir {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .rol-sec-btn {
+      padding: 11px;
+      border-radius: 8px;
+      border: 2px solid #D1D5DB;
+      background: #F9FAFB;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--vinn-lacivert);
+    }
+
+    .rol-sec-btn.aktif {
+      border-color: var(--vinn-turuncu);
+      background: #FFF7ED;
+      color: var(--vinn-turuncu);
+    }
+
+    .durum-seridi {
       max-width: 860px;
       margin: 14px auto 0 auto;
       padding: 0 16px;
     }
 
-    .oda-kutu {
+    .durum-kutu {
       background: var(--kart);
       border: 1px solid var(--sinir);
       border-left: 4px solid var(--yesil);
@@ -137,50 +156,11 @@
       padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
       justify-content: space-between;
-    }
-
-    .oda-giris-grubu {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
-    }
-
-    .oda-giris-grubu input {
-      width: 155px;
-      padding: 7px 10px;
-      font-size: 0.85rem;
-    }
-
-    .btn-oda {
-      background: var(--vinn-lacivert);
-      color: #fff;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-esitle {
-      background: var(--yesil);
-      color: #fff;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .oda-durum {
+      gap: 8px;
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--yesil);
     }
 
     .operasyon-bant {
@@ -201,7 +181,6 @@
       border: 1px solid var(--sinir);
       border-radius: 10px;
       padding: 12px 14px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
     }
 
     .op-etiket { font-size: 0.78rem; color: var(--pasif); font-weight: 600; }
@@ -236,39 +215,6 @@
       font-weight: 700;
     }
 
-    .sablon-kutu {
-      background: #F9FAFB;
-      border: 1px solid var(--sinir);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .sablon-satir {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-
-    .sablon-satir select {
-      flex: 1;
-      min-width: 190px;
-    }
-
-    .btn-sablon {
-      background: #FFF7ED;
-      color: var(--vinn-turuncu);
-      border: 1px solid #FDBA74;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
     .form-satir {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -296,29 +242,6 @@
       border-radius: 8px;
       font-size: 0.95rem;
       background: #fff;
-    }
-
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--vinn-turuncu);
-    }
-
-    .konum-satir {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .btn-konum {
-      background: #EFF6FF;
-      color: var(--mavi);
-      border: 1px solid #93C5FD;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
     }
 
     .fiyat-onizleme {
@@ -383,18 +306,11 @@
       border-color: var(--vinn-lacivert);
     }
 
-    .kurye-ekle-kutu {
-      background: #F9FAFB;
-      border: 1px solid var(--sinir);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
     .kurye-ekle-satir {
       display: flex;
       gap: 8px;
       margin-top: 6px;
+      margin-bottom: 14px;
     }
 
     .kurye-ust {
@@ -409,8 +325,6 @@
       border: 1px solid var(--sinir);
     }
 
-    .kurye-secici { margin-bottom: 14px; }
-
     .durum-btn {
       border: none;
       padding: 7px 14px;
@@ -419,7 +333,6 @@
       font-size: 0.82rem;
       cursor: pointer;
       color: #fff;
-      white-space: nowrap;
     }
 
     .durum-musait { background: var(--yesil); }
@@ -465,7 +378,7 @@
     .durum-Bekliyor { border-left-color: #EAB308; }
     .durum-Atandi { border-left-color: var(--vinn-turuncu); }
     .durum-Yolda { border-left-color: var(--mavi); }
-    .durum-TeslimEdildi { border-left-color: var(--yesil); opacity: 0.92; }
+    .durum-TeslimEdildi { border-left-color: var(--yesil); }
     .durum-Iptal { border-left-color: var(--kirmizi); opacity: 0.75; }
 
     .etiket {
@@ -483,7 +396,6 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 8px;
-      align-items: center;
     }
 
     .nav-link {
@@ -496,17 +408,6 @@
       border-radius: 6px;
       font-size: 0.8rem;
       font-weight: 700;
-    }
-
-    .btn-kopyala {
-      background: #F3F4F6;
-      color: #1F2937;
-      border: 1px solid #D1D5DB;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .buton-grubu {
@@ -530,8 +431,8 @@
     .btn-kabul { background: var(--vinn-turuncu); }
     .btn-aldi { background: var(--mavi); }
     .btn-teslim { background: var(--yesil); }
-    .btn-bosa { background: #4B5563; flex: 0 0 auto; padding: 9px 11px; }
-    .btn-iptal { background: var(--kirmizi); flex: 0 0 auto; padding: 9px 12px; }
+    .btn-bosa { background: #4B5563; flex: 0 0 auto; }
+    .btn-iptal { background: var(--kirmizi); flex: 0 0 auto; }
 
     .bos-mesaj {
       text-align: center;
@@ -557,270 +458,219 @@
       <span class="marka-rozet">Operasyon Merkezi</span>
     </div>
 
-    <div id="rolSeciciGrubu" class="rol-grubu">
-      <button type="button" id="btnRolIsletme" class="rol-btn aktif" onclick="rolDegistir('isletme')">İşletme Ekranı</button>
-      <button type="button" id="btnRolKurye" class="rol-btn" onclick="rolDegistir('kurye')">Kurye Ekranı</button>
-    </div>
-
     <div class="ust-aksiyonlar">
-      <span id="aktifRolRozeti" class="rol-rozet">Ekran: İşletme</span>
+      <span id="aktifRolRozeti" class="rol-rozet">Kilitli</span>
+      <button type="button" class="btn-kilitle" onclick="ekraniKilitle()">Ekran Değiştir / Kilitle</button>
       <button type="button" class="btn-indir" onclick="csvRaporIndir()">CSV İndir</button>
       <button type="button" class="btn-sifirla" onclick="verileriSifirla()">Sıfırla</button>
     </div>
   </header>
 
-  <section class="oda-bar">
-    <div class="oda-kutu">
-      <div class="oda-giris-grubu">
-        <label for="odaKoduInput" style="margin:0;">Oda:</label>
-        <input type="text" id="odaKoduInput" value="vinn-canli" />
-        <button type="button" class="btn-oda" onclick="odaDegistir()">Değiştir</button>
-        <button type="button" class="btn-esitle" onclick="buluttanCek(true)">Yenile</button>
-      </div>
-      <div id="odaDurumMetni" class="oda-durum">Canlı senkron aktif</div>
-    </div>
-  </section>
-
-  <section class="operasyon-bant">
-    <div class="op-kart">
-      <div class="op-etiket">Aktif / Bekleyen Paket</div>
-      <div id="opAktifPaket" class="op-deger">0</div>
-      <div class="op-alt">Sahada işlem gören siparişler</div>
-    </div>
-    <div class="op-kart">
-      <div class="op-etiket">Kapıda Tahsilat (Teslim)</div>
-      <div id="opTahsilat" class="op-deger">0₺</div>
-      <div class="op-alt">İşletmeye aktarılacak tutar</div>
-    </div>
-    <div class="op-kart">
-      <div class="op-etiket">Toplam Kurye Hakedişi</div>
-      <div id="opKuryeOdeme" class="op-deger">0₺</div>
-      <div class="op-alt">Teslim edilen paket + bonus</div>
-    </div>
-    <div class="op-kart">
-      <div class="op-etiket">Vınn Net Operasyon Kârı</div>
-      <div id="opNetKar" class="op-deger" style="color: var(--yesil);">0₺</div>
-      <div class="op-alt">İşletme servis bedeli - kurye</div>
-    </div>
-  </section>
-
-  <main class="tek-ekran-alani">
-    <!-- İŞLETME EKRANI -->
-    <section id="isletmeEkrani" class="kart">
+  <!-- ŞİFRELİ GİRİŞ EKRANI -->
+  <section id="girisEkrani" class="giris-kapsayici">
+    <div class="giris-kart">
       <div class="kart-baslik">
-        <span>İşletme Sipariş Ekranı</span>
-        <span class="etiket">Restoran & Mağaza</span>
+        <span>Şifreli Panel Girişi</span>
+        <span class="etiket">Ayrı Yetki</span>
       </div>
 
-      <div class="sablon-kutu">
-        <label for="adresSablonSec">Sık Kullanılan Adres / Konum Şablonları</label>
-        <div class="sablon-satir">
-          <select id="adresSablonSec" onchange="sablonUygula()">
-            <option value="">-- Hazır Şablon Seç --</option>
-          </select>
-          <button type="button" class="btn-sablon" onclick="mevcutFormuSablonKaydet()">Mevcut Adresi Kaydet</button>
-        </div>
+      <div class="rol-secim-satir">
+        <button type="button" id="secIsletmeBtn" class="rol-sec-btn aktif" onclick="girisRolSec('isletme')">İşletme Paneli</button>
+        <button type="button" id="secKuryeBtn" class="rol-sec-btn" onclick="girisRolSec('kurye')">Kurye Paneli</button>
       </div>
 
-      <form id="siparisFormu" onsubmit="siparisOlustur(event)">
-        <div class="form-satir">
-          <div class="alan">
-            <label for="isletmeAdi">İşletme Adı</label>
-            <input type="text" id="isletmeAdi" value="Anadolu Kebap & Lahmacun" />
-          </div>
-          <div class="alan">
-            <label for="paketTipi">Paket / Hizmet Türü</label>
-            <select id="paketTipi" onchange="fiyatOnizlemeGuncelle()">
-              <option value="Restoran Yemek" data-isletme="78" data-hakedis="62">Restoran Yemek (Baz 78₺ / 62₺)</option>
-              <option value="Mağaza Paketi" data-isletme="82" data-hakedis="65">Mağaza Paketi (Baz 82₺ / 65₺)</option>
-              <option value="İade / Değişim" data-isletme="70" data-hakedis="55">İade / Değişim (Baz 70₺ / 55₺)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-satir">
-          <div class="alan">
-            <label for="bolgeTipi">Mesafe / Bölge</label>
-            <select id="bolgeTipi" onchange="fiyatOnizlemeGuncelle()">
-              <option value="Yakın (0-3 km)" data-isletme-ek="0" data-kurye-ek="0">Yakın Bölge: 0-3 km (+0₺)</option>
-              <option value="Orta (3-7 km)" data-isletme-ek="15" data-kurye-ek="12">Orta Bölge: 3-7 km (+15₺ / +12₺)</option>
-              <option value="Uzak (7+ km)" data-isletme-ek="30" data-kurye-ek="24">Uzak Bölge: 7+ km (+30₺ / +24₺)</option>
-            </select>
-          </div>
-          <div class="alan">
-            <label for="bonusTipi">Tarife / Bonus Koşulu</label>
-            <select id="bonusTipi" onchange="fiyatOnizlemeGuncelle()">
-              <option value="0" data-etiket="Standart">Standart Saat (+0₺ Bonus)</option>
-              <option value="8" data-etiket="Pik Saat">Pik Saat / Yoğunluk (+8₺ Bonus)</option>
-              <option value="12" data-etiket="Hava/Acil">Yağmur / Acil Teslimat (+12₺ Bonus)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-satir">
-          <div class="alan">
-            <label for="musteriAdi">Alıcı / Müşteri</label>
-            <input type="text" id="musteriAdi" placeholder="Örn: Mert Kaya" />
-          </div>
-          <div class="alan">
-            <label for="kapidaOdeme">Kapıda Tahsilat (₺)</label>
-            <input type="number" id="kapidaOdeme" min="0" value="0" />
-          </div>
-        </div>
-
-        <div class="alan">
-          <label for="adres">Teslimat Adresi / Mahalle</label>
-          <input type="text" id="adres" placeholder="Örn: Yakutiye Mah. Cumhuriyet Cad. No: 18" />
-        </div>
-
-        <div class="alan">
-          <label for="konumBilgisi">Konum / Koordinat (İsteğe Bağlı)</label>
-          <div class="konum-satir">
-            <input type="text" id="konumBilgisi" placeholder="Örn: 39.9042, 41.2679 veya Yakutiye Merkez" />
-            <button type="button" class="btn-konum" onclick="mevcutKonumuAl()">Konum Al</button>
-          </div>
-        </div>
-
-        <div id="fiyatOnizleme" class="fiyat-onizleme"></div>
-
-        <button type="submit" class="btn-ana">Kurye Çağır</button>
-        <div id="formUyari" class="bilgi-notu"></div>
-      </form>
-
-      <div class="kart-baslik" style="margin-top: 22px;">
-        <span>İşletme Sipariş Geçmişi</span>
-        <span id="toplamSiparisSayisi" class="etiket">0 Sipariş</span>
+      <div class="alan">
+        <label for="sifreInput">Panel Şifresi</label>
+        <input type="password" id="sifreInput" placeholder="Şifreyi gir..." onkeydown="if(event.key==='Enter') sifreyleGir()" />
       </div>
 
-      <div class="filtre-cubugu">
-        <button type="button" id="btnFiltreTumu" class="filtre-btn aktif" onclick="isletmeFiltreDegistir('tumu')">Tümü</button>
-        <button type="button" id="btnFiltreAktif" class="filtre-btn" onclick="isletmeFiltreDegistir('aktif')">Aktif</button>
-        <button type="button" id="btnFiltreTeslim" class="filtre-btn" onclick="isletmeFiltreDegistir('teslim')">Teslim Edildi</button>
-        <button type="button" id="btnFiltreIptal" class="filtre-btn" onclick="isletmeFiltreDegistir('iptal')">İptal</button>
-      </div>
+      <button type="button" class="btn-ana" onclick="sifreyleGir()">Giriş Yap</button>
+      <div id="girisHata" class="bilgi-notu"></div>
+    </div>
+  </section>
 
-      <div class="alan" style="margin-bottom: 8px;">
-        <input type="text" id="siparisArama" placeholder="Sipariş no, alıcı, adres veya konum ara..." oninput="ekraniGuncelle()" />
+  <!-- CANLI SENKRON DURUMU -->
+  <section id="canliPanelAlani" class="gizli">
+    <div class="durum-seridi">
+      <div class="durum-kutu">
+        <span id="senkronDurumMetni">Bağlanıyor...</span>
+        <button type="button" class="btn-ikincil" onclick="buluttanCek()">Şimdi Yenile</button>
       </div>
+    </div>
 
-      <div id="isletmeSiparisListesi" class="siparis-liste"></div>
+    <section class="operasyon-bant">
+      <div class="op-kart">
+        <div class="op-etiket">Aktif / Bekleyen Paket</div>
+        <div id="opAktifPaket" class="op-deger">0</div>
+        <div class="op-alt">Sahada işlem gören siparişler</div>
+      </div>
+      <div class="op-kart">
+        <div class="op-etiket">Kapıda Tahsilat (Teslim)</div>
+        <div id="opTahsilat" class="op-deger">0₺</div>
+        <div class="op-alt">İşletmeye aktarılacak tutar</div>
+      </div>
+      <div class="op-kart">
+        <div class="op-etiket">Toplam Kurye Hakedişi</div>
+        <div id="opKuryeOdeme" class="op-deger">0₺</div>
+        <div class="op-alt">Teslim edilen paket + bonus</div>
+      </div>
+      <div class="op-kart">
+        <div class="op-etiket">Vınn Net Operasyon Kârı</div>
+        <div id="opNetKar" class="op-deger" style="color: var(--yesil);">0₺</div>
+        <div class="op-alt">İşletme servis bedeli - kurye</div>
+      </div>
     </section>
 
-    <!-- KURYE EKRANI -->
-    <section id="kuryeEkrani" class="kart gizli">
-      <div class="kart-baslik">
-        <span>Kurye Saha Ekranı</span>
-        <span class="etiket">Kurye, Tahsilat & Navigasyon</span>
-      </div>
+    <main class="tek-ekran-alani">
+      <!-- İŞLETME EKRANI -->
+      <section id="isletmeEkrani" class="kart gizli">
+        <div class="kart-baslik">
+          <span>İşletme Sipariş Ekranı</span>
+          <span class="etiket">Restoran & Mağaza</span>
+        </div>
 
-      <div class="kurye-ekle-kutu">
+        <form id="siparisFormu" onsubmit="siparisOlustur(event)">
+          <div class="form-satir">
+            <div class="alan">
+              <label for="isletmeAdi">İşletme Adı</label>
+              <input type="text" id="isletmeAdi" value="Anadolu Kebap & Lahmacun" />
+            </div>
+            <div class="alan">
+              <label for="paketTipi">Paket / Hizmet Türü</label>
+              <select id="paketTipi" onchange="fiyatOnizlemeGuncelle()">
+                <option value="Restoran Yemek" data-isletme="78" data-hakedis="62">Restoran Yemek (Baz 78₺ / 62₺)</option>
+                <option value="Mağaza Paketi" data-isletme="82" data-hakedis="65">Mağaza Paketi (Baz 82₺ / 65₺)</option>
+                <option value="İade / Değişim" data-isletme="70" data-hakedis="55">İade / Değişim (Baz 70₺ / 55₺)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-satir">
+            <div class="alan">
+              <label for="bolgeTipi">Mesafe / Bölge</label>
+              <select id="bolgeTipi" onchange="fiyatOnizlemeGuncelle()">
+                <option value="Yakın (0-3 km)" data-isletme-ek="0" data-kurye-ek="0">Yakın Bölge: 0-3 km (+0₺)</option>
+                <option value="Orta (3-7 km)" data-isletme-ek="15" data-kurye-ek="12">Orta Bölge: 3-7 km (+15₺ / +12₺)</option>
+                <option value="Uzak (7+ km)" data-isletme-ek="30" data-kurye-ek="24">Uzak Bölge: 7+ km (+30₺ / +24₺)</option>
+              </select>
+            </div>
+            <div class="alan">
+              <label for="bonusTipi">Tarife / Bonus Koşulu</label>
+              <select id="bonusTipi" onchange="fiyatOnizlemeGuncelle()">
+                <option value="0" data-etiket="Standart">Standart Saat (+0₺ Bonus)</option>
+                <option value="8" data-etiket="Pik Saat">Pik Saat / Yoğunluk (+8₺ Bonus)</option>
+                <option value="12" data-etiket="Hava/Acil">Yağmur / Acil Teslimat (+12₺ Bonus)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-satir">
+            <div class="alan">
+              <label for="musteriAdi">Alıcı / Müşteri</label>
+              <input type="text" id="musteriAdi" placeholder="Örn: Mert Kaya" />
+            </div>
+            <div class="alan">
+              <label for="kapidaOdeme">Kapıda Tahsilat (₺)</label>
+              <input type="number" id="kapidaOdeme" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="alan">
+            <label for="adres">Teslimat Adresi / Mahalle</label>
+            <input type="text" id="adres" placeholder="Örn: Yakutiye Mah. Cumhuriyet Cad. No: 18" />
+          </div>
+
+          <div id="fiyatOnizleme" class="fiyat-onizleme"></div>
+
+          <button type="submit" class="btn-ana">Kurye Çağır</button>
+          <div id="formUyari" class="bilgi-notu"></div>
+        </form>
+
+        <div class="kart-baslik" style="margin-top: 22px;">
+          <span>İşletme Siparişleri</span>
+          <span id="toplamSiparisSayisi" class="etiket">0 Sipariş</span>
+        </div>
+
+        <div class="filtre-cubugu">
+          <button type="button" id="btnFiltreTumu" class="filtre-btn aktif" onclick="isletmeFiltreDegistir('tumu')">Tümü</button>
+          <button type="button" id="btnFiltreAktif" class="filtre-btn" onclick="isletmeFiltreDegistir('aktif')">Aktif</button>
+          <button type="button" id="btnFiltreTeslim" class="filtre-btn" onclick="isletmeFiltreDegistir('teslim')">Teslim Edildi</button>
+          <button type="button" id="btnFiltreIptal" class="filtre-btn" onclick="isletmeFiltreDegistir('iptal')">İptal</button>
+        </div>
+
+        <div id="isletmeSiparisListesi" class="siparis-liste"></div>
+      </section>
+
+      <!-- KURYE EKRANI -->
+      <section id="kuryeEkrani" class="kart gizli">
+        <div class="kart-baslik">
+          <span>Kurye Saha Ekranı</span>
+          <span class="etiket">Sadece Kurye</span>
+        </div>
+
         <label for="yeniKuryeAdi">Sahaya Yeni Kurye Ekle</label>
         <div class="kurye-ekle-satir">
           <input type="text" id="yeniKuryeAdi" placeholder="Örn: Deniz Çelik" />
           <button type="button" class="btn-ikincil" onclick="yeniKuryeEkle()">Ekle</button>
         </div>
-      </div>
 
-      <div class="kurye-secici">
-        <label for="aktifKuryeSec">Aktif Kurye Seç:</label>
-        <select id="aktifKuryeSec" onchange="aktifKuryeDegistir()"></select>
-      </div>
-
-      <div class="kurye-ust">
-        <div>
-          <div id="kuryeBaslikAd" style="font-weight: 800; font-size: 1.05rem; color: var(--vinn-lacivert);">Kurye</div>
-          <div id="atananIsSayisi" style="font-size: 0.8rem; color: var(--pasif);">Üzerindeki aktif iş: 0</div>
+        <div class="alan">
+          <label for="aktifKuryeSec">Aktif Kurye Seç:</label>
+          <select id="aktifKuryeSec" onchange="aktifKuryeDegistir()"></select>
         </div>
-        <button type="button" id="kuryeDurumBtn" class="durum-btn durum-musait" onclick="kuryeDurumDegistir()">MÜSAİT</button>
-      </div>
 
-      <div class="ozet-kutu">
-        <div class="ozet-kart">
-          <div class="ozet-etiket">Teslim Edilen</div>
-          <div id="teslimSayisi" class="ozet-deger">0 Paket</div>
+        <div class="kurye-ust">
+          <div>
+            <div id="kuryeBaslikAd" style="font-weight: 800; font-size: 1.05rem; color: var(--vinn-lacivert);">Kurye</div>
+            <div id="atananIsSayisi" style="font-size: 0.8rem; color: var(--pasif);">Üzerindeki aktif iş: 0</div>
+          </div>
+          <button type="button" id="kuryeDurumBtn" class="durum-btn durum-musait" onclick="kuryeDurumDegistir()">MÜSAİT</button>
         </div>
-        <div class="ozet-kart">
-          <div class="ozet-etiket">Kurye Hakedişi</div>
-          <div id="kuryeKazanc" class="ozet-deger">0₺</div>
+
+        <div class="ozet-kutu">
+          <div class="ozet-kart">
+            <div class="ozet-etiket">Teslim Edilen</div>
+            <div id="teslimSayisi" class="ozet-deger">0 Paket</div>
+          </div>
+          <div class="ozet-kart">
+            <div class="ozet-etiket">Kurye Hakedişi</div>
+            <div id="kuryeKazanc" class="ozet-deger">0₺</div>
+          </div>
+          <div class="ozet-kart">
+            <div class="ozet-etiket">Kurye Tahsilatı</div>
+            <div id="kuryeTahsilat" class="ozet-deger" style="color: var(--kirmizi);">0₺</div>
+          </div>
         </div>
-        <div class="ozet-kart">
-          <div class="ozet-etiket">Kurye Tahsilatı</div>
-          <div id="kuryeTahsilat" class="ozet-deger" style="color: var(--kirmizi);">0₺</div>
+
+        <div class="filtre-cubugu">
+          <button type="button" id="btnKuryeFiltreTumu" class="filtre-btn aktif" onclick="kuryeFiltreDegistir('tumu')">Tümü</button>
+          <button type="button" id="btnKuryeFiltreHavuz" class="filtre-btn" onclick="kuryeFiltreDegistir('havuz')">Bekleyen Havuz</button>
+          <button type="button" id="btnKuryeFiltreBenim" class="filtre-btn" onclick="kuryeFiltreDegistir('benim')">Üzerimdeki İşler</button>
+          <button type="button" id="btnKuryeFiltreTeslim" class="filtre-btn" onclick="kuryeFiltreDegistir('teslim')">Teslim Ettiklerim</button>
         </div>
-      </div>
 
-      <div style="font-weight: 700; font-size: 1rem; color: var(--vinn-lacivert); margin-bottom: 8px;">
-        Kurye Görev Akışı
-      </div>
-
-      <div class="filtre-cubugu">
-        <button type="button" id="btnKuryeFiltreTumu" class="filtre-btn aktif" onclick="kuryeFiltreDegistir('tumu')">Tümü</button>
-        <button type="button" id="btnKuryeFiltreHavuz" class="filtre-btn" onclick="kuryeFiltreDegistir('havuz')">Bekleyen Havuz</button>
-        <button type="button" id="btnKuryeFiltreBenim" class="filtre-btn" onclick="kuryeFiltreDegistir('benim')">Üzerimdeki İşler</button>
-        <button type="button" id="btnKuryeFiltreTeslim" class="filtre-btn" onclick="kuryeFiltreDegistir('teslim')">Teslim Ettiklerim</button>
-      </div>
-
-      <div id="kuryeBildirim" class="bilgi-notu" style="color: var(--yesil);"></div>
-      <div id="kuryeGorevListesi" class="siparis-liste"></div>
-    </section>
-  </main>
+        <div id="kuryeGorevListesi" class="siparis-liste"></div>
+      </section>
+    </main>
+  </section>
 
   <script>
-    const VERI_ANAHTARI = "vinn_kurye_state_v20";
-    const ODA_ANAHTARI = "vinn_kurye_room_v20";
-    const VARSAYILAN_ODA = "vinn-canli";
-    const KV_BASE = "https://kvdb.io/A2x9vinnKuryeLiveSync2026/";
+    // KENDİ FİREBASE REALTIME DATABASE LİNKİNİ BURAYA YAPIŞTIR (sonunda / olmadan)
+    // Örnek: const FIREBASE_DB_URL = "https://vinn-kurye-default-rtdb.europe-west1.firebasedatabase.app";
+    const FIREBASE_DB_URL = "";
+
+    // AYRI PANEL ŞİFRELERİ
+    const SIFRELER = {
+      isletme: "1234",
+      kurye: "5678"
+    };
+
+    const YEREL_ANAHTAR = "vinn_kurye_v30";
+    const OTURUM_ANAHTAR = "vinn_kurye_oturum_v30";
     const VARSAYILAN_KURYELER = ["Emre Demir", "Selin Kaya", "Burak Arslan"];
-    const VARSAYILAN_SABLONLAR = [
-      {
-        baslik: "Yakutiye Merkez / Cumhuriyet Cad.",
-        adres: "Yakutiye Mah. Cumhuriyet Cad. No: 24",
-        konum: "39.9086, 41.2769",
-        bolgeAdi: "Yakın (0-3 km)"
-      },
-      {
-        baslik: "Palandöken / Yenişehir Bölgesi",
-        adres: "Yenişehir Mah. Adnan Menderes Cad. No: 42",
-        konum: "39.8842, 41.2581",
-        bolgeAdi: "Orta (3-7 km)"
-      },
-      {
-        baslik: "Dadaşkent / Uzak Hat",
-        adres: "Dadaşkent Mah. Üniversite Cad. No: 15",
-        konum: "39.9145, 41.1984",
-        bolgeAdi: "Uzak (7+ km)"
-      }
-    ];
 
-    function urlParamAl(ad) {
-      try {
-        return (new URLSearchParams(window.location.search).get(ad) || "").trim();
-      } catch (e) {
-        return "";
-      }
-    }
-
-    function urlRolunuAl() {
-      const r = urlParamAl("rol").toLowerCase();
-      return (r === "isletme" || r === "kurye") ? r : null;
-    }
-
-    let aktifOda = (urlParamAl("oda") || localStorage.getItem(ODA_ANAHTARI) || VARSAYILAN_ODA)
-      .toLowerCase()
-      .replace(/[^a-z0-9_-]/g, "") || VARSAYILAN_ODA;
-
-    let senkronKilit = false;
-
-    function durumSinifi(durumMetni) {
-      const harita = {
-        "Bekliyor": "Bekliyor",
-        "Atandı": "Atandi",
-        "Yolda": "Yolda",
-        "TeslimEdildi": "TeslimEdildi",
-        "İptal": "Iptal"
-      };
-      return harita[durumMetni] || "Bekliyor";
-    }
+    let seciliGirisRol = "isletme";
+    let acikRol = null;
 
     function varsayilanDurum() {
       const kuryeler = {};
@@ -828,12 +678,10 @@
         kuryeler[ad] = { musait: true, teslimAdet: 0, hakedis: 0 };
       });
       return {
-        aktifRol: urlRolunuAl() || "isletme",
         isletmeFiltre: "tumu",
         kuryeFiltre: "tumu",
         seciliKurye: VARSAYILAN_KURYELER[0],
         kuryeler,
-        sablonlar: [...VARSAYILAN_SABLONLAR],
         siparisler: [],
         sonGuncelleme: 0
       };
@@ -843,59 +691,50 @@
       const temel = varsayilanDurum();
       if (!veri || typeof veri !== "object") return temel;
 
-      const birlesikKuryeler = {};
+      const kuryeler = {};
       if (veri.kuryeler && typeof veri.kuryeler === "object" && Object.keys(veri.kuryeler).length > 0) {
         Object.keys(veri.kuryeler).forEach(ad => {
-          birlesikKuryeler[ad] = {
+          kuryeler[ad] = {
             musait: Boolean(veri.kuryeler[ad].musait),
             teslimAdet: Number(veri.kuryeler[ad].teslimAdet) || 0,
             hakedis: Number(veri.kuryeler[ad].hakedis) || 0
           };
         });
       } else {
-        Object.assign(birlesikKuryeler, temel.kuryeler);
+        Object.assign(kuryeler, temel.kuryeler);
       }
 
-      const sablonlar = Array.isArray(veri.sablonlar) && veri.sablonlar.length > 0
-        ? veri.sablonlar
-        : [...VARSAYILAN_SABLONLAR];
-
-      const kuryeListesi = Object.keys(birlesikKuryeler);
-      const urlRol = urlRolunuAl();
-      const kayitliRol = ["isletme", "kurye"].includes(veri.aktifRol) ? veri.aktifRol : "isletme";
-
+      const liste = Object.keys(kuryeler);
       return {
-        aktifRol: urlRol || kayitliRol,
         isletmeFiltre: ["tumu", "aktif", "teslim", "iptal"].includes(veri.isletmeFiltre) ? veri.isletmeFiltre : "tumu",
         kuryeFiltre: ["tumu", "havuz", "benim", "teslim"].includes(veri.kuryeFiltre) ? veri.kuryeFiltre : "tumu",
-        seciliKurye: kuryeListesi.includes(veri.seciliKurye) ? veri.seciliKurye : kuryeListesi[0],
-        kuryeler: birlesikKuryeler,
-        sablonlar,
+        seciliKurye: liste.includes(veri.seciliKurye) ? veri.seciliKurye : liste[0],
+        kuryeler,
         siparisler: Array.isArray(veri.siparisler) ? veri.siparisler : [],
         sonGuncelleme: Number(veri.sonGuncelleme) || 0
       };
     }
 
-    function yukleDurum() {
+    let durum = (() => {
       try {
-        const ham = localStorage.getItem(VERI_ANAHTARI + "_" + aktifOda);
-        if (!ham) return varsayilanDurum();
-        return veriNormalizeEt(JSON.parse(ham));
+        const raw = localStorage.getItem(YEREL_ANAHTAR);
+        return raw ? veriNormalizeEt(JSON.parse(raw)) : varsayilanDurum();
       } catch (e) {
         return varsayilanDurum();
       }
-    }
+    })();
 
-    let durum = yukleDurum();
-
-    function durumMesajiYaz(metin, renk) {
-      const el = document.getElementById("odaDurumMetni");
-      el.style.color = renk || "var(--yesil)";
-      el.textContent = metin;
+    function firebaseUrl() {
+      const temiz = (FIREBASE_DB_URL || "").trim().replace(/\/+$/, "");
+      return temiz ? `${temiz}/vinn_operasyon.json` : null;
     }
 
     async function bulutaYaz(veriObjesi) {
-      const url = KV_BASE + encodeURIComponent(aktifOda);
+      const url = firebaseUrl();
+      if (!url) {
+        document.getElementById("senkronDurumMetni").textContent = "Yerel Mod (Cihazlar arası canlı için Firebase URL ekle)";
+        return;
+      }
       try {
         const resp = await fetch(url, {
           method: "PUT",
@@ -904,214 +743,101 @@
         });
         if (resp.ok) {
           const saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          durumMesajiYaz(`Canlı Bağlı • ${aktifOda} (${saat})`, "var(--yesil)");
-          return true;
-        }
-        durumMesajiYaz(`Bulut yazma hatası (${resp.status})`, "var(--kirmizi)");
-      } catch (e) {
-        durumMesajiYaz("İnternet / Bulut bağlantısı bekleniyor", "var(--vinn-turuncu)");
-      }
-      return false;
-    }
-
-    async function buluttanCek(manuelMi) {
-      if (senkronKilit) return;
-      senkronKilit = true;
-      const url = KV_BASE + encodeURIComponent(aktifOda) + "?t=" + Date.now();
-      try {
-        const resp = await fetch(url, { method: "GET", cache: "no-store" });
-        const saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-
-        if (resp.status === 404) {
-          if ((Number(durum.sonGuncelleme) || 0) > 0) {
-            await bulutaYaz(durum);
-          } else {
-            durumMesajiYaz(`Canlı Hazır • ${aktifOda} (${saat})`, "var(--yesil)");
-          }
-          return;
-        }
-
-        if (!resp.ok) {
-          durumMesajiYaz(`Sunucu yanıtı: ${resp.status}`, "var(--vinn-turuncu)");
-          return;
-        }
-
-        const uzakVeri = await resp.json();
-        const uzakZaman = Number(uzakVeri && uzakVeri.sonGuncelleme) || 0;
-        const yerelZaman = Number(durum.sonGuncelleme) || 0;
-
-        if (uzakZaman > yerelZaman) {
-          const korunanRol = urlRolunuAl() || durum.aktifRol;
-          const korunanKurye = durum.seciliKurye;
-          const korunanKuryeFiltre = durum.kuryeFiltre;
-          const korunanIsletmeFiltre = durum.isletmeFiltre;
-
-          durum = veriNormalizeEt(uzakVeri);
-          durum.aktifRol = korunanRol;
-          if (durum.kuryeler[korunanKurye]) durum.seciliKurye = korunanKurye;
-          durum.kuryeFiltre = korunanKuryeFiltre;
-          durum.isletmeFiltre = korunanIsletmeFiltre;
-
-          localStorage.setItem(VERI_ANAHTARI + "_" + aktifOda, JSON.stringify(durum));
-          ekraniGuncelle();
-          durumMesajiYaz(`Güncellendi • ${aktifOda} (${saat})`, "var(--yesil)");
-        } else if (yerelZaman > uzakZaman) {
-          await bulutaYaz(durum);
+          document.getElementById("senkronDurumMetni").textContent = `Canlı Senkron Aktif (${saat})`;
         } else {
-          durumMesajiYaz(`Canlı Bağlı • ${aktifOda} (${saat})`, "var(--yesil)");
+          document.getElementById("senkronDurumMetni").textContent = `Firebase Yazma Hatası: ${resp.status}`;
         }
       } catch (e) {
-        if (manuelMi) {
-          durumMesajiYaz("Bağlantı kurulamadı, internetini kontrol et", "var(--kirmizi)");
-        }
-      } finally {
-        senkronKilit = false;
+        document.getElementById("senkronDurumMetni").textContent = "Ağ bağlantısı bekleniyor...";
       }
     }
 
-    function odaDegistir() {
-      const girilen = (document.getElementById("odaKoduInput").value || "")
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9_-]/g, "");
-      aktifOda = girilen || VARSAYILAN_ODA;
-      document.getElementById("odaKoduInput").value = aktifOda;
-      localStorage.setItem(ODA_ANAHTARI, aktifOda);
-      durum = yukleDurum();
-      ekraniGuncelle();
-      buluttanCek(true);
+    async function buluttanCek() {
+      const url = firebaseUrl();
+      if (!url) {
+        document.getElementById("senkronDurumMetni").textContent = "Yerel Mod (Cihazlar arası canlı için Firebase URL ekle)";
+        return;
+      }
+      try {
+        const resp = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
+        if (!resp.ok) return;
+        const uzak = await resp.json();
+        if (!uzak) return;
+
+        const uzakZaman = Number(uzak.sonGuncelleme) || 0;
+        const yerelZaman = Number(durum.sonGuncelleme) || 0;
+        if (uzakZaman > yerelZaman) {
+          const korunanKurye = durum.seciliKurye;
+          durum = veriNormalizeEt(uzak);
+          if (durum.kuryeler[korunanKurye]) durum.seciliKurye = korunanKurye;
+          localStorage.setItem(YEREL_ANAHTAR, JSON.stringify(durum));
+          ekraniGuncelle();
+        }
+        const saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        document.getElementById("senkronDurumMetni").textContent = `Canlı Senkron Aktif (${saat})`;
+      } catch (e) {}
     }
 
     function kaydetDurum() {
       durum.sonGuncelleme = Date.now();
-      try {
-        localStorage.setItem(VERI_ANAHTARI + "_" + aktifOda, JSON.stringify(durum));
-      } catch (e) {}
+      localStorage.setItem(YEREL_ANAHTAR, JSON.stringify(durum));
       bulutaYaz(durum);
     }
 
-    window.addEventListener("storage", (olay) => {
-      if (olay.key === VERI_ANAHTARI + "_" + aktifOda) {
-        durum = yukleDurum();
-        ekraniGuncelle();
-      }
-    });
-
-    function sablonListesiniDoldur() {
-      const select = document.getElementById("adresSablonSec");
-      const oncekiDeger = select.value;
-      select.innerHTML = `<option value="">-- Hazır Şablon Seç (${durum.sablonlar.length}) --</option>` +
-        durum.sablonlar.map((sab, idx) =>
-          `<option value="${idx}">${sab.baslik} (${sab.bolgeAdi || "Yakın (0-3 km)"})</option>`
-        ).join("");
-      if (oncekiDeger !== "" && durum.sablonlar[Number(oncekiDeger)]) {
-        select.value = oncekiDeger;
-      }
+    function girisRolSec(rol) {
+      seciliGirisRol = rol;
+      document.getElementById("secIsletmeBtn").classList.toggle("aktif", rol === "isletme");
+      document.getElementById("secKuryeBtn").classList.toggle("aktif", rol === "kurye");
+      document.getElementById("girisHata").textContent = "";
     }
 
-    function sablonUygula() {
-      const select = document.getElementById("adresSablonSec");
-      const idx = Number(select.value);
-      if (select.value === "" || Number.isNaN(idx) || !durum.sablonlar[idx]) return;
-
-      const sab = durum.sablonlar[idx];
-      document.getElementById("adres").value = sab.adres || "";
-      document.getElementById("konumBilgisi").value = sab.konum || "";
-
-      if (sab.bolgeAdi) {
-        const bolgeSelect = document.getElementById("bolgeTipi");
-        const eslesen = Array.from(bolgeSelect.options).find(opt => opt.value === sab.bolgeAdi);
-        if (eslesen) {
-          bolgeSelect.value = sab.bolgeAdi;
-          fiyatOnizlemeGuncelle();
-        }
-      }
-    }
-
-    function mevcutFormuSablonKaydet() {
-      const adres = (document.getElementById("adres").value || "").trim();
-      const konum = (document.getElementById("konumBilgisi").value || "").trim();
-      const bolgeAdi = document.getElementById("bolgeTipi").value;
-      const uyariEl = document.getElementById("formUyari");
-
-      if (!adres && !konum) {
-        uyariEl.style.color = "var(--kirmizi)";
-        uyariEl.textContent = "Şablon kaydetmek için önce adres veya konum gir.";
-        return;
-      }
-
-      const baslik = adres.split(",")[0].slice(0, 32) || konum;
-      durum.sablonlar.unshift({ baslik, adres, konum, bolgeAdi });
-
-      kaydetDurum();
-      sablonListesiniDoldur();
-      document.getElementById("adresSablonSec").value = "0";
-      uyariEl.style.color = "var(--yesil)";
-      uyariEl.textContent = `Şablon kaydedildi: ${baslik}`;
-    }
-
-    function mevcutKonumuAl() {
-      const uyariEl = document.getElementById("formUyari");
-      if (!navigator.geolocation) {
-        uyariEl.style.color = "var(--kirmizi)";
-        uyariEl.textContent = "Bu tarayıcı konum servisini desteklemiyor.";
-        return;
-      }
-      uyariEl.style.color = "var(--vinn-lacivert)";
-      uyariEl.textContent = "Konum alınıyor...";
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = pos.coords.latitude.toFixed(5);
-          const lng = pos.coords.longitude.toFixed(5);
-          document.getElementById("konumBilgisi").value = `${lat}, ${lng}`;
-          uyariEl.style.color = "var(--yesil)";
-          uyariEl.textContent = `Konum eklendi: ${lat}, ${lng}`;
-        },
-        () => {
-          uyariEl.style.color = "var(--kirmizi)";
-          uyariEl.textContent = "Konum izni verilmedi. Adres veya koordinatı elle yazabilirsin.";
-        }
-      );
-    }
-
-    function hedefMetinAl(siparis) {
-      return ((siparis.konum || "").trim() || (siparis.adres || "").trim());
-    }
-
-    function konumKopyala(siparisId) {
-      const s = durum.siparisler.find(item => item.id === siparisId);
-      const bildirimEl = document.getElementById("kuryeBildirim");
-      if (!s) return;
-
-      const metin = hedefMetinAl(s);
-      if (!metin) return;
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(metin).then(() => {
-          bildirimEl.textContent = `Kopyalandı: ${metin}`;
-        }).catch(() => {
-          bildirimEl.textContent = `Hedef: ${metin}`;
-        });
+    function sifreyleGir() {
+      const girilen = (document.getElementById("sifreInput").value || "").trim();
+      if (girilen === SIFRELER[seciliGirisRol]) {
+        acikRol = seciliGirisRol;
+        sessionStorage.setItem(OTURUM_ANAHTAR, acikRol);
+        document.getElementById("sifreInput").value = "";
+        document.getElementById("girisHata").textContent = "";
+        panelGorunumunuGuncelle();
+        buluttanCek();
       } else {
-        bildirimEl.textContent = `Hedef: ${metin}`;
+        document.getElementById("girisHata").textContent = "Şifre hatalı. Tekrar dene.";
       }
     }
 
-    function navigasyonLinkleriOlustur(siparis) {
-      const hedef = hedefMetinAl(siparis);
-      if (!hedef) return "";
+    function ekraniKilitle() {
+      acikRol = null;
+      sessionStorage.removeItem(OTURUM_ANAHTAR);
+      panelGorunumunuGuncelle();
+    }
 
-      const encoded = encodeURIComponent(hedef);
-      const googleUrl = `https://www.google.com/maps/search/?api=1&query=${encoded}`;
-      const yandexUrl = `https://yandex.com.tr/maps/?text=${encoded}`;
+    function panelGorunumunuGuncelle() {
+      const girisEkrani = document.getElementById("girisEkrani");
+      const canliPanel = document.getElementById("canliPanelAlani");
+      const isletmeEkrani = document.getElementById("isletmeEkrani");
+      const kuryeEkrani = document.getElementById("kuryeEkrani");
+      const rozet = document.getElementById("aktifRolRozeti");
 
-      return `
-        <div class="nav-satir">
-          <a class="nav-link" href="${googleUrl}" target="_blank" rel="noopener noreferrer">Google Haritalar</a>
-          <a class="nav-link" href="${yandexUrl}" target="_blank" rel="noopener noreferrer">Yandex Harita</a>
-          <button type="button" class="btn-kopyala" onclick="konumKopyala('${siparis.id}')">Kopyala</button>
-        </div>
-      `;
+      if (!acikRol) {
+        girisEkrani.classList.remove("gizli");
+        canliPanel.classList.add("gizli");
+        isletmeEkrani.classList.add("gizli");
+        kuryeEkrani.classList.add("gizli");
+        rozet.textContent = "Kilitli";
+        return;
+      }
+
+      girisEkrani.classList.add("gizli");
+      canliPanel.classList.remove("gizli");
+      if (acikRol === "kurye") {
+        isletmeEkrani.classList.add("gizli");
+        kuryeEkrani.classList.remove("gizli");
+        rozet.textContent = "Panel: Kurye";
+      } else {
+        kuryeEkrani.classList.add("gizli");
+        isletmeEkrani.classList.remove("gizli");
+        rozet.textContent = "Panel: İşletme";
+      }
     }
 
     function seciliFiyatlariHesapla() {
@@ -1122,23 +848,20 @@
 
       const bolgeSelect = document.getElementById("bolgeTipi");
       const bolgeOpt = bolgeSelect.options[bolgeSelect.selectedIndex];
-      const bolgeAdi = bolgeSelect.value;
       const bolgeIsletmeEk = Number(bolgeOpt.getAttribute("data-isletme-ek")) || 0;
       const bolgeKuryeEk = Number(bolgeOpt.getAttribute("data-kurye-ek")) || 0;
 
       const bonusSelect = document.getElementById("bonusTipi");
       const bonusOpt = bonusSelect.options[bonusSelect.selectedIndex];
       const bonusTutar = Number(bonusSelect.value) || 0;
-      const bonusEtiket = bonusOpt.getAttribute("data-etiket") || "Standart";
 
       const isletmeBedeli = bazIsletme + bolgeIsletmeEk + bonusTutar;
       const kuryeHakedisi = bazKurye + bolgeKuryeEk + bonusTutar;
 
       return {
         paketTipi: paketSelect.value,
-        bolgeAdi,
-        bonusEtiket,
-        bonusTutar,
+        bolgeAdi: bolgeSelect.value,
+        bonusEtiket: bonusOpt.getAttribute("data-etiket") || "Standart",
         isletmeBedeli,
         kuryeHakedisi
       };
@@ -1154,40 +877,8 @@
       `;
     }
 
-    function rolDegistir(yeniRol) {
-      if (urlRolunuAl()) return;
-      durum.aktifRol = yeniRol;
-      ekraniGuncelle();
-    }
-
-    function yeniKuryeEkle() {
-      const input = document.getElementById("yeniKuryeAdi");
-      const ad = (input.value || "").trim();
-      if (!ad) return;
-
-      if (!durum.kuryeler[ad]) {
-        durum.kuryeler[ad] = { musait: true, teslimAdet: 0, hakedis: 0 };
-      }
-      durum.seciliKurye = ad;
-      input.value = "";
-      kaydetDurum();
-      ekraniGuncelle();
-    }
-
-    function isletmeFiltreDegistir(yeniFiltre) {
-      durum.isletmeFiltre = yeniFiltre;
-      ekraniGuncelle();
-    }
-
-    function kuryeFiltreDegistir(yeniFiltre) {
-      durum.kuryeFiltre = yeniFiltre;
-      document.getElementById("kuryeBildirim").textContent = "";
-      ekraniGuncelle();
-    }
-
     function siparisOlustur(olay) {
       if (olay) olay.preventDefault();
-
       const uyariEl = document.getElementById("formUyari");
       uyariEl.style.color = "var(--kirmizi)";
       uyariEl.textContent = "";
@@ -1195,7 +886,6 @@
       const isletme = (document.getElementById("isletmeAdi").value || "").trim() || "Anadolu Kebap & Lahmacun";
       const musteri = (document.getElementById("musteriAdi").value || "").trim();
       const adres = (document.getElementById("adres").value || "").trim();
-      const konum = (document.getElementById("konumBilgisi").value || "").trim();
       const tahsilat = Math.max(0, Number(document.getElementById("kapidaOdeme").value) || 0);
 
       if (!musteri || !adres) {
@@ -1204,19 +894,17 @@
       }
 
       const f = seciliFiyatlariHesapla();
-
       const yeniSiparis = {
         id: "VN-" + Math.floor(1000 + Math.random() * 9000),
         isletme,
         paketTipi: f.paketTipi,
         bolgeAdi: f.bolgeAdi,
+        bonusEtiket: f.bonusEtiket,
         musteri,
         adres,
-        konum,
         tahsilat,
         isletmeBedeli: f.isletmeBedeli,
         kuryeHakedisi: f.kuryeHakedisi,
-        bonusEtiket: f.bonusEtiket,
         atananKurye: null,
         durum: "Bekliyor",
         saat: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
@@ -1228,16 +916,26 @@
 
       document.getElementById("musteriAdi").value = "";
       document.getElementById("adres").value = "";
-      document.getElementById("konumBilgisi").value = "";
       document.getElementById("kapidaOdeme").value = "0";
-      document.getElementById("adresSablonSec").value = "";
       uyariEl.style.color = "var(--yesil)";
       uyariEl.textContent = `${yeniSiparis.id} oluşturuldu ve kurye ekranına gönderildi.`;
     }
 
+    function yeniKuryeEkle() {
+      const input = document.getElementById("yeniKuryeAdi");
+      const ad = (input.value || "").trim();
+      if (!ad) return;
+      if (!durum.kuryeler[ad]) {
+        durum.kuryeler[ad] = { musait: true, teslimAdet: 0, hakedis: 0 };
+      }
+      durum.seciliKurye = ad;
+      input.value = "";
+      kaydetDurum();
+      ekraniGuncelle();
+    }
+
     function aktifKuryeDegistir() {
       durum.seciliKurye = document.getElementById("aktifKuryeSec").value;
-      document.getElementById("kuryeBildirim").textContent = "";
       ekraniGuncelle();
     }
 
@@ -1249,14 +947,14 @@
       ekraniGuncelle();
     }
 
-    function kuryeMusaitliginiGuncelle(kuryeAd) {
-      if (!kuryeAd || !durum.kuryeler[kuryeAd]) return;
-      const baskaAktif = durum.siparisler.some(
-        s => s.atananKurye === kuryeAd && (s.durum === "Atandı" || s.durum === "Yolda")
-      );
-      if (!baskaAktif) {
-        durum.kuryeler[kuryeAd].musait = true;
-      }
+    function isletmeFiltreDegistir(f) {
+      durum.isletmeFiltre = f;
+      ekraniGuncelle();
+    }
+
+    function kuryeFiltreDegistir(f) {
+      durum.kuryeFiltre = f;
+      ekraniGuncelle();
     }
 
     function siparisDurumDegistir(siparisId, yeniDurum) {
@@ -1264,8 +962,7 @@
       if (!siparis) return;
 
       const aktifAd = durum.seciliKurye;
-      const oncekiKurye = siparis.atananKurye;
-      const paketHakedisi = Number(siparis.kuryeHakedisi) || ((Number(siparis.bazHakedis) || 62) + (Number(siparis.bonusTutar) || 0));
+      const hakedis = Number(siparis.kuryeHakedisi) || 62;
 
       if (yeniDurum === "Atandı") {
         siparis.atananKurye = aktifAd;
@@ -1279,17 +976,18 @@
         siparis.durum = "TeslimEdildi";
         if (durum.kuryeler[kuryeAd]) {
           durum.kuryeler[kuryeAd].teslimAdet += 1;
-          durum.kuryeler[kuryeAd].hakedis += paketHakedisi;
-          kuryeMusaitliginiGuncelle(kuryeAd);
+          durum.kuryeler[kuryeAd].hakedis += hakedis;
+          const baskaAktif = durum.siparisler.some(x => x.atananKurye === kuryeAd && (x.durum === "Atandı" || x.durum === "Yolda"));
+          if (!baskaAktif) durum.kuryeler[kuryeAd].musait = true;
         }
-      } else if (yeniDurum === "Bekliyor") {
-        siparis.durum = "Bekliyor";
+      } else if (yeniDurum === "Bekliyor" || yeniDurum === "İptal") {
+        const onceki = siparis.atananKurye;
+        siparis.durum = yeniDurum;
         siparis.atananKurye = null;
-        kuryeMusaitliginiGuncelle(oncekiKurye);
-      } else if (yeniDurum === "İptal") {
-        siparis.durum = "İptal";
-        siparis.atananKurye = null;
-        kuryeMusaitliginiGuncelle(oncekiKurye);
+        if (onceki && durum.kuryeler[onceki]) {
+          const baskaAktif = durum.siparisler.some(x => x.atananKurye === onceki && (x.durum === "Atandı" || x.durum === "Yolda"));
+          if (!baskaAktif) durum.kuryeler[onceki].musait = true;
+        }
       }
 
       kaydetDurum();
@@ -1297,86 +995,30 @@
     }
 
     function csvRaporIndir() {
-      const basliklar = [
-        "Siparis No", "Saat", "Isletme", "Alici", "Adres", "Konum",
-        "Paket Tipi", "Bolge", "Tarife", "Isletme Bedeli (TL)",
-        "Kurye Hakedisi (TL)", "Kapida Tahsilat (TL)", "Durum", "Kurye"
-      ];
-
+      const basliklar = ["Siparis No", "Saat", "Isletme", "Alici", "Adres", "Servis (TL)", "Hakedis (TL)", "Tahsilat (TL)", "Durum", "Kurye"];
       const satirlar = durum.siparisler.map(s => [
-        s.id,
-        s.saat,
-        s.isletme,
-        s.musteri,
-        s.adres,
-        s.konum || "-",
-        s.paketTipi,
-        s.bolgeAdi || "Yakın (0-3 km)",
-        s.bonusEtiket,
-        Number(s.isletmeBedeli) || 0,
-        Number(s.kuryeHakedisi) || ((Number(s.bazHakedis) || 62) + (Number(s.bonusTutar) || 0)),
-        Number(s.tahsilat) || 0,
-        s.durum,
-        s.atananKurye || "-"
+        s.id, s.saat, s.isletme, s.musteri, s.adres, s.isletmeBedeli || 0, s.kuryeHakedisi || 0, s.tahsilat || 0, s.durum, s.atananKurye || "-"
       ]);
-
-      const csvIcerik = [basliklar, ...satirlar]
-        .map(satir => satir.map(hucre => `"${String(hucre).replace(/"/g, '""')}"`).join(";"))
-        .join("\n");
-
-      const blob = new Blob(["\uFEFF" + csvIcerik], { type: "text/csv;charset=utf-8;" });
+      const csv = [basliklar, ...satirlar].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `vinn-kurye-rapor-${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `vinn-rapor-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
       URL.revokeObjectURL(url);
     }
 
     function verileriSifirla() {
-      if (confirm("Bu odadaki tüm test siparişlerini ve kurye verilerini sıfırlamak istiyor musun?")) {
-        const mevcutRol = urlRolunuAl() || durum.aktifRol;
-        durum = varsayilanDurum();
-        durum.aktifRol = mevcutRol;
-        kaydetDurum();
-        ekraniGuncelle();
-      }
+      if (!confirm("Tüm siparişleri ve kurye sayaçlarını sıfırlamak istiyor musun?")) return;
+      durum = varsayilanDurum();
+      kaydetDurum();
+      ekraniGuncelle();
     }
 
-    function roluUygula() {
-      const kilitliRol = urlRolunuAl();
-      const aktifRol = kilitliRol || durum.aktifRol;
-      const rolSeciciGrubu = document.getElementById("rolSeciciGrubu");
-      const isletmeEkrani = document.getElementById("isletmeEkrani");
-      const kuryeEkrani = document.getElementById("kuryeEkrani");
-      const btnIsletme = document.getElementById("btnRolIsletme");
-      const btnKurye = document.getElementById("btnRolKurye");
-      const rozet = document.getElementById("aktifRolRozeti");
+    function ekraniGuncelle() {
+      fiyatOnizlemeGuncelle();
 
-      if (kilitliRol) {
-        rolSeciciGrubu.classList.add("gizli");
-      } else {
-        rolSeciciGrubu.classList.remove("gizli");
-      }
-
-      if (aktifRol === "kurye") {
-        isletmeEkrani.classList.add("gizli");
-        kuryeEkrani.classList.remove("gizli");
-        btnIsletme.classList.remove("aktif");
-        btnKurye.classList.add("aktif");
-        rozet.textContent = "Ekran: Kurye";
-      } else {
-        kuryeEkrani.classList.add("gizli");
-        isletmeEkrani.classList.remove("gizli");
-        btnKurye.classList.remove("aktif");
-        btnIsletme.classList.add("aktif");
-        rozet.textContent = "Ekran: İşletme";
-      }
-    }
-
-    function filtreButonlariniGuncelle() {
       document.getElementById("btnFiltreTumu").classList.toggle("aktif", durum.isletmeFiltre === "tumu");
       document.getElementById("btnFiltreAktif").classList.toggle("aktif", durum.isletmeFiltre === "aktif");
       document.getElementById("btnFiltreTeslim").classList.toggle("aktif", durum.isletmeFiltre === "teslim");
@@ -1386,175 +1028,112 @@
       document.getElementById("btnKuryeFiltreHavuz").classList.toggle("aktif", durum.kuryeFiltre === "havuz");
       document.getElementById("btnKuryeFiltreBenim").classList.toggle("aktif", durum.kuryeFiltre === "benim");
       document.getElementById("btnKuryeFiltreTeslim").classList.toggle("aktif", durum.kuryeFiltre === "teslim");
-    }
-
-    function ekraniGuncelle() {
-      roluUygula();
-      sablonListesiniDoldur();
-      filtreButonlariniGuncelle();
-      fiyatOnizlemeGuncelle();
 
       const kuryeIsimleri = Object.keys(durum.kuryeler);
-      if (!kuryeIsimleri.includes(durum.seciliKurye) && kuryeIsimleri.length > 0) {
-        durum.seciliKurye = kuryeIsimleri[0];
-      }
+      if (!kuryeIsimleri.includes(durum.seciliKurye)) durum.seciliKurye = kuryeIsimleri[0];
+      const secEl = document.getElementById("aktifKuryeSec");
+      secEl.innerHTML = kuryeIsimleri.map(ad => `<option value="${ad}">${ad}</option>`).join("");
+      secEl.value = durum.seciliKurye;
 
-      const kuryeSecSelect = document.getElementById("aktifKuryeSec");
-      kuryeSecSelect.innerHTML = kuryeIsimleri
-        .map(ad => `<option value="${ad}">${ad}</option>`)
-        .join("");
-      kuryeSecSelect.value = durum.seciliKurye;
+      const aktifPaket = durum.siparisler.filter(s => ["Bekliyor", "Atandı", "Yolda"].includes(s.durum)).length;
+      const teslimler = durum.siparisler.filter(s => s.durum === "TeslimEdildi");
+      const tahsilat = teslimler.reduce((t, s) => t + (Number(s.tahsilat) || 0), 0);
+      const kuryeOdeme = teslimler.reduce((t, s) => t + (Number(s.kuryeHakedisi) || 62), 0);
+      const isletmeGelir = teslimler.reduce((t, s) => t + (Number(s.isletmeBedeli) || 78), 0);
 
-      const aktifPaketSayisi = durum.siparisler.filter(
-        s => s.durum === "Bekliyor" || s.durum === "Atandı" || s.durum === "Yolda"
-      ).length;
-
-      const teslimEdilenler = durum.siparisler.filter(s => s.durum === "TeslimEdildi");
-      const toplamTahsilat = teslimEdilenler.reduce((t, s) => t + (Number(s.tahsilat) || 0), 0);
-      const toplamKuryeOdeme = teslimEdilenler.reduce((t, s) => {
-        const h = Number(s.kuryeHakedisi) || ((Number(s.bazHakedis) || 62) + (Number(s.bonusTutar) || 0));
-        return t + h;
-      }, 0);
-      const toplamIsletmeGelir = teslimEdilenler.reduce((t, s) => t + (Number(s.isletmeBedeli) || 0), 0);
-      const netKar = toplamIsletmeGelir - toplamKuryeOdeme;
-
-      document.getElementById("opAktifPaket").textContent = aktifPaketSayisi;
-      document.getElementById("opTahsilat").textContent = toplamTahsilat + "₺";
-      document.getElementById("opKuryeOdeme").textContent = toplamKuryeOdeme + "₺";
-      document.getElementById("opNetKar").textContent = netKar + "₺";
-
-      const aktifKurye = durum.kuryeler[durum.seciliKurye] || { musait: true, teslimAdet: 0, hakedis: 0 };
-      const kuryeTahsilatTutari = durum.siparisler
-        .filter(s => s.durum === "TeslimEdildi" && s.atananKurye === durum.seciliKurye)
-        .reduce((t, s) => t + (Number(s.tahsilat) || 0), 0);
-
-      document.getElementById("kuryeBaslikAd").textContent = "Kurye: " + durum.seciliKurye;
-      document.getElementById("teslimSayisi").textContent = aktifKurye.teslimAdet + " Paket";
-      document.getElementById("kuryeKazanc").textContent = aktifKurye.hakedis + "₺";
-      document.getElementById("kuryeTahsilat").textContent = kuryeTahsilatTutari + "₺";
+      document.getElementById("opAktifPaket").textContent = aktifPaket;
+      document.getElementById("opTahsilat").textContent = tahsilat + "₺";
+      document.getElementById("opKuryeOdeme").textContent = kuryeOdeme + "₺";
+      document.getElementById("opNetKar").textContent = (isletmeGelir - kuryeOdeme) + "₺";
       document.getElementById("toplamSiparisSayisi").textContent = durum.siparisler.length + " Sipariş";
 
-      const uzerindekiIsler = durum.siparisler.filter(
-        s => s.atananKurye === durum.seciliKurye && (s.durum === "Atandı" || s.durum === "Yolda")
-      );
-      document.getElementById("atananIsSayisi").textContent = "Üzerindeki aktif iş: " + uzerindekiIsler.length;
+      const ak = durum.kuryeler[durum.seciliKurye] || { musait: true, teslimAdet: 0, hakedis: 0 };
+      const akTahsilat = durum.siparisler
+        .filter(s => s.durum === "TeslimEdildi" && s.atananKurye === durum.seciliKurye)
+        .reduce((t, s) => t + (Number(s.tahsilat) || 0), 0);
+      const akAktifIs = durum.siparisler.filter(s => s.atananKurye === durum.seciliKurye && ["Atandı", "Yolda"].includes(s.durum)).length;
 
-      const durumBtn = document.getElementById("kuryeDurumBtn");
-      if (aktifKurye.musait) {
-        durumBtn.textContent = "MÜSAİT";
-        durumBtn.className = "durum-btn durum-musait";
-      } else {
-        durumBtn.textContent = "TESLİMATTA";
-        durumBtn.className = "durum-btn durum-mesgul";
-      }
+      document.getElementById("kuryeBaslikAd").textContent = "Kurye: " + durum.seciliKurye;
+      document.getElementById("atananIsSayisi").textContent = "Üzerindeki aktif iş: " + akAktifIs;
+      document.getElementById("teslimSayisi").textContent = ak.teslimAdet + " Paket";
+      document.getElementById("kuryeKazanc").textContent = ak.hakedis + "₺";
+      document.getElementById("kuryeTahsilat").textContent = akTahsilat + "₺";
 
-      const aramaMetni = (document.getElementById("siparisArama").value || "").trim().toLowerCase();
-      const isletmeSiparisleri = durum.siparisler.filter(s => {
-        if (durum.isletmeFiltre === "aktif" && !["Bekliyor", "Atandı", "Yolda"].includes(s.durum)) return false;
-        if (durum.isletmeFiltre === "teslim" && s.durum !== "TeslimEdildi") return false;
-        if (durum.isletmeFiltre === "iptal" && s.durum !== "İptal") return false;
+      const dBtn = document.getElementById("kuryeDurumBtn");
+      dBtn.textContent = ak.musait ? "MÜSAİT" : "TESLİMATTA";
+      dBtn.className = "durum-btn " + (ak.musait ? "durum-musait" : "durum-mesgul");
 
-        if (!aramaMetni) return true;
-        const hedef = `${s.id} ${s.isletme} ${s.musteri} ${s.adres} ${s.konum || ""} ${s.atananKurye || ""}`.toLowerCase();
-        return hedef.includes(aramaMetni);
+      const isletmeFiltreli = durum.siparisler.filter(s => {
+        if (durum.isletmeFiltre === "aktif") return ["Bekliyor", "Atandı", "Yolda"].includes(s.durum);
+        if (durum.isletmeFiltre === "teslim") return s.durum === "TeslimEdildi";
+        if (durum.isletmeFiltre === "iptal") return s.durum === "İptal";
+        return true;
       });
 
-      const isletmeListe = document.getElementById("isletmeSiparisListesi");
-      if (isletmeSiparisleri.length === 0) {
-        isletmeListe.innerHTML = '<div class="bos-mesaj">Bu filtre veya aramaya uyan sipariş bulunamadı.</div>';
-      } else {
-        isletmeListe.innerHTML = isletmeSiparisleri.map(s => {
-          const bolgeMetni = s.bolgeAdi || "Yakın (0-3 km)";
-          const isletmeAksiyonlari = (s.durum === "Bekliyor" || s.durum === "Atandı" || s.durum === "Yolda")
-            ? `
-              <div class="buton-grubu">
-                ${s.atananKurye ? `<button type="button" class="islem-btn btn-bosa" onclick="siparisDurumDegistir('${s.id}', 'Bekliyor')">Kuryeyi Boşa Çıkar</button>` : ""}
-                <button type="button" class="islem-btn btn-iptal" onclick="siparisDurumDegistir('${s.id}', 'İptal')">Siparişi İptal Et</button>
-              </div>
-            `
-            : "";
+      document.getElementById("isletmeSiparisListesi").innerHTML = isletmeFiltreli.length === 0
+        ? '<div class="bos-mesaj">Henüz sipariş yok.</div>'
+        : isletmeFiltreli.map(s => {
+            const sinif = { Bekliyor: "Bekliyor", Atandı: "Atandi", Yolda: "Yolda", TeslimEdildi: "TeslimEdildi", İptal: "Iptal" }[s.durum] || "Bekliyor";
+            const aks = ["Bekliyor", "Atandı", "Yolda"].includes(s.durum)
+              ? `<div class="buton-grubu">
+                  ${s.atananKurye ? `<button type="button" class="islem-btn btn-bosa" onclick="siparisDurumDegistir('${s.id}','Bekliyor')">Kuryeyi Boşa Çıkar</button>` : ""}
+                  <button type="button" class="islem-btn btn-iptal" onclick="siparisDurumDegistir('${s.id}','İptal')">İptal Et</button>
+                </div>`
+              : "";
+            return `
+              <div class="siparis-kart durum-${sinif}">
+                <div style="display:flex;justify-content:space-between;font-weight:700;"><span>${s.id} • ${s.isletme}</span><span>${s.saat}</span></div>
+                <div style="margin-top:4px;">Alıcı: <strong>${s.musteri}</strong> — ${s.adres}</div>
+                <div style="margin-top:4px;font-size:0.82rem;color:#4B5563;">${s.paketTipi} | ${s.bolgeAdi} | Servis: ${s.isletmeBedeli}₺ | Tahsilat: ${s.tahsilat}₺</div>
+                <div style="margin-top:6px;">Durum: <strong>${s.durum}</strong>${s.atananKurye ? ` • Kurye: <strong>${s.atananKurye}</strong>` : ""}</div>
+                ${aks}
+              </div>`;
+          }).join("");
 
-          return `
-            <div class="siparis-kart durum-${durumSinifi(s.durum)}">
-              <div style="display:flex; justify-content:space-between; font-weight:700;">
-                <span>${s.id} • ${s.isletme}</span>
-                <span>${s.saat}</span>
-              </div>
-              <div style="margin-top:4px;">Alıcı: <strong>${s.musteri}</strong> — ${s.adres}</div>
-              ${s.konum ? `<div style="margin-top:2px; font-size:0.82rem; color:var(--mavi); font-weight:600;">Konum: ${s.konum}</div>` : ""}
-              <div style="margin-top:4px; font-size:0.82rem; color:#4B5563;">
-                Tür: ${s.paketTipi} | Bölge: ${bolgeMetni} | Tarife: ${s.bonusEtiket} | Servis: ${s.isletmeBedeli}₺ | Tahsilat: ${s.tahsilat}₺
-              </div>
-              <div style="margin-top:6px;">
-                Durum: <strong>${s.durum}</strong>
-                ${s.atananKurye ? ` • Kurye: <strong>${s.atananKurye}</strong>` : ""}
-              </div>
-              ${isletmeAksiyonlari}
-            </div>
-          `;
-        }).join("");
-      }
-
-      const kuryeListe = document.getElementById("kuryeGorevListesi");
-      const gorunenGorevler = durum.siparisler.filter(s => {
-        const havuzda = s.durum === "Bekliyor";
-        const benimAktif = (s.durum === "Atandı" || s.durum === "Yolda") && s.atananKurye === durum.seciliKurye;
-        const benimTeslim = s.durum === "TeslimEdildi" && s.atananKurye === durum.seciliKurye;
-
-        if (durum.kuryeFiltre === "havuz") return havuzda;
-        if (durum.kuryeFiltre === "benim") return benimAktif;
-        if (durum.kuryeFiltre === "teslim") return benimTeslim;
-        return havuzda || benimAktif;
+      const kuryeFiltreli = durum.siparisler.filter(s => {
+        const havuz = s.durum === "Bekliyor";
+        const benim = ["Atandı", "Yolda"].includes(s.durum) && s.atananKurye === durum.seciliKurye;
+        const teslim = s.durum === "TeslimEdildi" && s.atananKurye === durum.seciliKurye;
+        if (durum.kuryeFiltre === "havuz") return havuz;
+        if (durum.kuryeFiltre === "benim") return benim;
+        if (durum.kuryeFiltre === "teslim") return teslim;
+        return havuz || benim;
       });
 
-      if (gorunenGorevler.length === 0) {
-        kuryeListe.innerHTML = '<div class="bos-mesaj">Bu filtrede gösterilecek görev bulunmuyor.</div>';
-      } else {
-        kuryeListe.innerHTML = gorunenGorevler.map(s => {
-          const toplamHakedis = Number(s.kuryeHakedisi) || ((Number(s.bazHakedis) || 62) + (Number(s.bonusTutar) || 0));
-          const bolgeMetni = s.bolgeAdi || "Yakın (0-3 km)";
-          let aksiyonlar = "";
-
-          if (s.durum === "Bekliyor") {
-            aksiyonlar = `
-              <button type="button" class="islem-btn btn-kabul" onclick="siparisDurumDegistir('${s.id}', 'Atandı')">Kabul Et (${toplamHakedis}₺)</button>
-              <button type="button" class="islem-btn btn-iptal" onclick="siparisDurumDegistir('${s.id}', 'İptal')">İptal</button>
-            `;
-          } else if (s.durum === "Atandı") {
-            aksiyonlar = `
-              <button type="button" class="islem-btn btn-aldi" onclick="siparisDurumDegistir('${s.id}', 'Yolda')">Paketi Aldım</button>
-              <button type="button" class="islem-btn btn-bosa" onclick="siparisDurumDegistir('${s.id}', 'Bekliyor')">Bırak</button>
-            `;
-          } else if (s.durum === "Yolda") {
-            aksiyonlar = `
-              <button type="button" class="islem-btn btn-teslim" onclick="siparisDurumDegistir('${s.id}', 'TeslimEdildi')">Teslim Et (+${toplamHakedis}₺)</button>
-              <button type="button" class="islem-btn btn-bosa" onclick="siparisDurumDegistir('${s.id}', 'Bekliyor')">Bırak</button>
-            `;
-          }
-
-          return `
-            <div class="siparis-kart durum-${durumSinifi(s.durum)}">
-              <div style="display:flex; justify-content:space-between; font-weight:700;">
-                <span>${s.id} (${s.paketTipi})</span>
-                <span style="color:var(--vinn-turuncu);">+${toplamHakedis}₺</span>
-              </div>
-              <div style="margin-top:4px;"><strong>İşletme:</strong> ${s.isletme}</div>
-              <div><strong>Alıcı:</strong> ${s.musteri} — ${s.adres}</div>
-              ${s.konum ? `<div style="margin-top:2px; font-size:0.82rem; color:var(--mavi); font-weight:600;">Konum: ${s.konum}</div>` : ""}
-              <div style="font-size:0.8rem; color:var(--pasif); margin-top:2px;">Bölge: ${bolgeMetni} • ${s.bonusEtiket} • Durum: ${s.durum}</div>
-              ${s.tahsilat > 0 ? `<div style="margin-top:4px; color:#B91C1C; font-weight:700;">Kapıda Tahsilat: ${s.tahsilat}₺</div>` : ""}
-              ${navigasyonLinkleriOlustur(s)}
-              ${aksiyonlar ? `<div class="buton-grubu">${aksiyonlar}</div>` : ""}
-            </div>
-          `;
-        }).join("");
-      }
+      document.getElementById("kuryeGorevListesi").innerHTML = kuryeFiltreli.length === 0
+        ? '<div class="bos-mesaj">Gösterilecek görev yok.</div>'
+        : kuryeFiltreli.map(s => {
+            const sinif = { Bekliyor: "Bekliyor", Atandı: "Atandi", Yolda: "Yolda", TeslimEdildi: "TeslimEdildi", İptal: "Iptal" }[s.durum] || "Bekliyor";
+            const haritaUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.adres)}`;
+            let aks = "";
+            if (s.durum === "Bekliyor") {
+              aks = `<button type="button" class="islem-btn btn-kabul" onclick="siparisDurumDegistir('${s.id}','Atandı')">Kabul Et (+${s.kuryeHakedisi}₺)</button><button type="button" class="islem-btn btn-iptal" onclick="siparisDurumDegistir('${s.id}','İptal')">İptal</button>`;
+            } else if (s.durum === "Atandı") {
+              aks = `<button type="button" class="islem-btn btn-aldi" onclick="siparisDurumDegistir('${s.id}','Yolda')">Paketi Aldım</button><button type="button" class="islem-btn btn-bosa" onclick="siparisDurumDegistir('${s.id}','Bekliyor')">Bırak</button>`;
+            } else if (s.durum === "Yolda") {
+              aks = `<button type="button" class="islem-btn btn-teslim" onclick="siparisDurumDegistir('${s.id}','TeslimEdildi')">Teslim Et (+${s.kuryeHakedisi}₺)</button>`;
+            }
+            return `
+              <div class="siparis-kart durum-${sinif}">
+                <div style="display:flex;justify-content:space-between;font-weight:700;"><span>${s.id} (${s.paketTipi})</span><span style="color:var(--vinn-turuncu);">+${s.kuryeHakedisi}₺</span></div>
+                <div style="margin-top:4px;"><strong>İşletme:</strong> ${s.isletme}</div>
+                <div><strong>Alıcı:</strong> ${s.musteri} — ${s.adres}</div>
+                <div style="font-size:0.8rem;color:var(--pasif);margin-top:2px;">Durum: ${s.durum}${s.tahsilat > 0 ? ` • <strong style="color:#B91C1C;">Tahsilat: ${s.tahsilat}₺</strong>` : ""}</div>
+                <div class="nav-satir"><a class="nav-link" href="${haritaUrl}" target="_blank" rel="noopener noreferrer">Haritada Aç</a></div>
+                ${aks ? `<div class="buton-grubu">${aks}</div>` : ""}
+              </div>`;
+          }).join("");
     }
 
-    document.getElementById("odaKoduInput").value = aktifOda;
+    const kayitliOturum = sessionStorage.getItem(OTURUM_ANAHTAR);
+    if (kayitliOturum === "isletme" || kayitliOturum === "kurye") {
+      acikRol = kayitliOturum;
+    }
+
+    panelGorunumunuGuncelle();
     ekraniGuncelle();
-    buluttanCek(true);
-    setInterval(() => buluttanCek(false), 1500);
+    buluttanCek();
+    setInterval(buluttanCek, 1500);
   </script>
 </body>
 </html>
