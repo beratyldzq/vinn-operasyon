@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vınn Kurye — Kalıcı Kayıt & Saha Operasyonu</title>
+  <title>Vınn Kurye — Firebase Canlı Senkron & Şifreli Paneller</title>
   <style>
     :root {
       --vinn-turuncu: #F77F00;
@@ -479,7 +479,7 @@
       </div>
 
       <div class="alan">
-        <label for="sifreInput">Panel Şifresi</label>
+        <label for="sifreInput">Panel Şifresi (İşletme: 1234 • Kurye: 5678)</label>
         <input type="password" id="sifreInput" placeholder="Şifreyi gir..." onkeydown="if(event.key==='Enter') sifreyleGir()" />
       </div>
 
@@ -491,7 +491,7 @@
   <section id="canliPanelAlani" class="gizli">
     <div class="durum-seridi">
       <div class="durum-kutu">
-        <span id="senkronDurumMetni">Kalıcı kayıt aktif</span>
+        <span id="senkronDurumMetni">Firebase bağlanıyor...</span>
         <button type="button" class="btn-ikincil" onclick="buluttanCek()">Şimdi Yenile</button>
       </div>
     </div>
@@ -651,14 +651,29 @@
   </section>
 
   <script>
-    const FIREBASE_DB_URL = "";
+    const firebaseConfig = {
+      apiKey: "AIzaSyB_1n_W-OHjr87Dvk7ACZlAWAvQAfqlCmg",
+      authDomain: "vinn-operasyon.firebaseapp.com",
+      projectId: "vinn-operasyon",
+      storageBucket: "vinn-operasyon.firebasestorage.app",
+      messagingSenderId: "280120239466",
+      appId: "1:280120239466:web:4783cb1ed091e47441f113",
+      measurementId: "G-H1WXPNPJ46"
+    };
+
+    const DB_ADAYLARI = [
+      `https://${firebaseConfig.projectId}-default-rtdb.europe-west1.firebasedatabase.app`,
+      `https://${firebaseConfig.projectId}-default-rtdb.firebaseio.com`
+    ];
+
     const SIFRELER = { isletme: "1234", kurye: "5678" };
-    const YEREL_ANAHTAR = "vinn_kurye_v31";
-    const OTURUM_ANAHTAR = "vinn_kurye_oturum_v31";
+    const YEREL_ANAHTAR = "vinn_kurye_fb_v1";
+    const OTURUM_ANAHTAR = "vinn_kurye_fb_oturum_v1";
     const VARSAYILAN_KURYELER = ["Emre Demir", "Selin Kaya", "Burak Arslan"];
 
     let seciliGirisRol = "isletme";
     let acikRol = null;
+    let aktifDbBase = null;
 
     function varsayilanDurum() {
       const kuryeler = {};
@@ -703,42 +718,6 @@
       };
     }
 
-    function indexedDbAc() {
-      return new Promise((resolve) => {
-        if (!window.indexedDB) return resolve(null);
-        const req = indexedDB.open("vinn_kurye_db", 1);
-        req.onupgradeneeded = () => {
-          req.result.createObjectStore("durum");
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => resolve(null);
-      });
-    }
-
-    async function indexedDbYaz(veri) {
-      const db = await indexedDbAc();
-      if (!db) return;
-      try {
-        const tx = db.transaction("durum", "readwrite");
-        tx.objectStore("durum").put(veri, "aktif");
-      } catch (e) {}
-    }
-
-    async function indexedDbOku() {
-      const db = await indexedDbAc();
-      if (!db) return null;
-      return new Promise((resolve) => {
-        try {
-          const tx = db.transaction("durum", "readonly");
-          const req = tx.objectStore("durum").get("aktif");
-          req.onsuccess = () => resolve(req.result || null);
-          req.onerror = () => resolve(null);
-        } catch (e) {
-          resolve(null);
-        }
-      });
-    }
-
     let durum = (() => {
       try {
         const raw = localStorage.getItem(YEREL_ANAHTAR);
@@ -748,63 +727,100 @@
       }
     })();
 
-    function firebaseUrl() {
-      const temiz = (FIREBASE_DB_URL || "").trim().replace(/\/+$/, "");
-      return temiz ? `${temiz}/vinn_operasyon.json` : null;
+    function durumYaz(metin, renk) {
+      const el = document.getElementById("senkronDurumMetni");
+      if (el) {
+        el.style.color = renk || "var(--yesil)";
+        el.textContent = metin;
+      }
+    }
+
+    async function dbBaseBul() {
+      if (aktifDbBase) return aktifDbBase;
+      for (const base of DB_ADAYLARI) {
+        try {
+          const resp = await fetch(`${base}/vinn_ping.json?t=${Date.now()}`, { cache: "no-store" });
+          if (resp.status === 200 || resp.status === 404) {
+            aktifDbBase = base;
+            return aktifDbBase;
+          }
+        } catch (e) {}
+      }
+      return null;
     }
 
     async function bulutaYaz(veriObjesi) {
-      const url = firebaseUrl();
-      if (!url) {
-        document.getElementById("senkronDurumMetni").textContent = "Kalıcı Yerel Kayıt Aktif (Gir-çıkta silinmez)";
+      const base = await dbBaseBul();
+      if (!base) {
+        durumYaz("Firebase Realtime Database bulunamadı (Console'dan Create Database yap)", "var(--kirmizi)");
         return;
       }
       try {
-        const resp = await fetch(url, {
+        const resp = await fetch(`${base}/vinn_operasyon.json`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(veriObjesi)
         });
         if (resp.ok) {
           const saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-          document.getElementById("senkronDurumMetni").textContent = `Canlı Firebase Aktif (${saat})`;
+          durumYaz(`Firebase Canlı Aktif (${saat})`, "var(--yesil)");
+        } else {
+          durumYaz(`Firebase Yazma Hatası (${resp.status}) — Rules kontrol et`, "var(--kirmizi)");
         }
-      } catch (e) {}
+      } catch (e) {
+        durumYaz("Ağ bağlantısı bekleniyor...", "var(--vinn-turuncu)");
+      }
     }
 
     async function buluttanCek() {
-      const idbVeri = await indexedDbOku();
-      if (idbVeri && (Number(idbVeri.sonGuncelleme) || 0) > (Number(durum.sonGuncelleme) || 0)) {
-        durum = veriNormalizeEt(idbVeri);
-        localStorage.setItem(YEREL_ANAHTAR, JSON.stringify(durum));
-        ekraniGuncelle();
+      const base = await dbBaseBul();
+      if (!base) {
+        durumYaz("Firebase Realtime Database bulunamadı (Console'dan Create Database yap)", "var(--kirmizi)");
+        return;
       }
-
-      const url = firebaseUrl();
-      if (!url) return;
       try {
-        const resp = await fetch(url + "?t=" + Date.now(), { cache: "no-store" });
-        if (!resp.ok) return;
+        const resp = await fetch(`${base}/vinn_operasyon.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) {
+          durumYaz(`Firebase Okuma Hatası (${resp.status})`, "var(--kirmizi)");
+          return;
+        }
         const uzak = await resp.json();
-        if (!uzak) return;
+        const saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
-        if ((Number(uzak.sonGuncelleme) || 0) > (Number(durum.sonGuncelleme) || 0)) {
+        if (!uzak) {
+          if ((Number(durum.sonGuncelleme) || 0) > 0) {
+            await bulutaYaz(durum);
+          } else {
+            durumYaz(`Firebase Canlı Hazır (${saat})`, "var(--yesil)");
+          }
+          return;
+        }
+
+        const uzakZaman = Number(uzak.sonGuncelleme) || 0;
+        const yerelZaman = Number(durum.sonGuncelleme) || 0;
+
+        if (uzakZaman > yerelZaman) {
           const korunanKurye = durum.seciliKurye;
+          const korunanKuryeFiltre = durum.kuryeFiltre;
+          const korunanIsletmeFiltre = durum.isletmeFiltre;
+
           durum = veriNormalizeEt(uzak);
           if (durum.kuryeler[korunanKurye]) durum.seciliKurye = korunanKurye;
+          durum.kuryeFiltre = korunanKuryeFiltre;
+          durum.isletmeFiltre = korunanIsletmeFiltre;
+
           localStorage.setItem(YEREL_ANAHTAR, JSON.stringify(durum));
-          await indexedDbYaz(durum);
           ekraniGuncelle();
+        } else if (yerelZaman > uzakZaman) {
+          await bulutaYaz(durum);
         }
-        const saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        document.getElementById("senkronDurumMetni").textContent = `Canlı Firebase Aktif (${saat})`;
+        durumYaz(`Firebase Canlı Aktif (${saat})`, "var(--yesil)");
       } catch (e) {}
     }
 
     function kaydetDurum() {
       durum.sonGuncelleme = Date.now();
       localStorage.setItem(YEREL_ANAHTAR, JSON.stringify(durum));
-      indexedDbYaz(durum);
       bulutaYaz(durum);
     }
 
@@ -942,7 +958,7 @@
       document.getElementById("adres").value = "";
       document.getElementById("kapidaOdeme").value = "0";
       uyariEl.style.color = "var(--yesil)";
-      uyariEl.textContent = `${yeniSiparis.id} oluşturuldu ve kaydedildi.`;
+      uyariEl.textContent = `${yeniSiparis.id} oluşturuldu ve Firebase'e gönderildi.`;
     }
 
     function yeniKuryeEkle() {
@@ -1157,7 +1173,7 @@
     panelGorunumunuGuncelle();
     ekraniGuncelle();
     buluttanCek();
-    setInterval(buluttanCek, 2000);
+    setInterval(buluttanCek, 1500);
   </script>
 </body>
 </html>
