@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vınn Kurye — Canlı Oda Senkronu & Ayrı Ekranlar</title>
+  <title>Vınn Kurye — Canlı Saha Operasyonu</title>
   <style>
     :root {
       --vinn-turuncu: #F77F00;
@@ -108,8 +108,6 @@
       font-weight: 600;
     }
 
-    .btn-indir:hover { background: #0369A1; }
-
     .btn-sifirla {
       background: transparent;
       color: #FCA5A5;
@@ -134,9 +132,9 @@
     .oda-kutu {
       background: var(--kart);
       border: 1px solid var(--sinir);
-      border-left: 4px solid var(--vinn-turuncu);
+      border-left: 4px solid var(--yesil);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -149,46 +147,40 @@
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
-      flex: 1;
-      min-width: 240px;
     }
 
     .oda-giris-grubu input {
-      max-width: 190px;
-      padding: 8px 10px;
-      font-size: 0.88rem;
+      width: 155px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
     }
 
     .btn-oda {
       background: var(--vinn-lacivert);
       color: #fff;
       border: none;
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
-
-    .btn-oda:hover { background: #273754; }
 
     .btn-esitle {
       background: var(--yesil);
       color: #fff;
       border: none;
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
 
     .oda-durum {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--pasif);
+      color: var(--yesil);
     }
 
     .operasyon-bant {
@@ -277,8 +269,6 @@
       white-space: nowrap;
     }
 
-    .btn-sablon:hover { background: #FFEDD5; }
-
     .form-satir {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -331,8 +321,6 @@
       white-space: nowrap;
     }
 
-    .btn-konum:hover { background: #DBEAFE; }
-
     .fiyat-onizleme {
       background: #FFF7ED;
       border: 1px solid #FDBA74;
@@ -359,8 +347,6 @@
       cursor: pointer;
     }
 
-    .btn-ana:hover { background: #e07200; }
-
     .btn-ikincil {
       background: var(--vinn-lacivert);
       color: #fff;
@@ -372,8 +358,6 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
-    .btn-ikincil:hover { background: #273754; }
 
     .filtre-cubugu {
       display: flex;
@@ -514,8 +498,6 @@
       font-weight: 700;
     }
 
-    .nav-link:hover { background: #DBEAFE; }
-
     .btn-kopyala {
       background: #F3F4F6;
       color: #1F2937;
@@ -526,8 +508,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-
-    .btn-kopyala:hover { background: #E5E7EB; }
 
     .buton-grubu {
       display: flex;
@@ -583,8 +563,8 @@
     </div>
 
     <div class="ust-aksiyonlar">
-      <span id="aktifRolRozeti" class="rol-rozet">Aktif Ekran: İşletme</span>
-      <button type="button" class="btn-indir" onclick="csvRaporIndir()">CSV / Excel İndir</button>
+      <span id="aktifRolRozeti" class="rol-rozet">Ekran: İşletme</span>
+      <button type="button" class="btn-indir" onclick="csvRaporIndir()">CSV İndir</button>
       <button type="button" class="btn-sifirla" onclick="verileriSifirla()">Sıfırla</button>
     </div>
   </header>
@@ -592,12 +572,12 @@
   <section class="oda-bar">
     <div class="oda-kutu">
       <div class="oda-giris-grubu">
-        <label for="odaKoduInput" style="margin:0;">Oda Kodu:</label>
-        <input type="text" id="odaKoduInput" placeholder="vinn-erzurum-1" />
-        <button type="button" class="btn-oda" onclick="odayaBaglan()">Bağlan</button>
-        <button type="button" class="btn-esitle" onclick="simdiEsitle()">Şimdi Eşitle</button>
+        <label for="odaKoduInput" style="margin:0;">Oda:</label>
+        <input type="text" id="odaKoduInput" value="vinn-canli" />
+        <button type="button" class="btn-oda" onclick="odaDegistir()">Değiştir</button>
+        <button type="button" class="btn-esitle" onclick="buluttanCek(true)">Yenile</button>
       </div>
-      <div id="odaDurumMetni" class="oda-durum">Bağlanıyor...</div>
+      <div id="odaDurumMetni" class="oda-durum">Canlı senkron aktif</div>
     </div>
   </section>
 
@@ -786,9 +766,10 @@
   </main>
 
   <script>
-    const VERI_ANAHTARI = "vinn_kurye_durum_v17";
-    const ODA_ANAHTARI = "vinn_kurye_oda_v3";
-    const VARSAYILAN_ODA = "vinn-erzurum-1";
+    const VERI_ANAHTARI = "vinn_kurye_state_v20";
+    const ODA_ANAHTARI = "vinn_kurye_room_v20";
+    const VARSAYILAN_ODA = "vinn-canli";
+    const KV_BASE = "https://kvdb.io/A2x9vinnKuryeLiveSync2026/";
     const VARSAYILAN_KURYELER = ["Emre Demir", "Selin Kaya", "Burak Arslan"];
     const VARSAYILAN_SABLONLAR = [
       {
@@ -813,8 +794,7 @@
 
     function urlParamAl(ad) {
       try {
-        const params = new URLSearchParams(window.location.search);
-        return (params.get(ad) || "").trim();
+        return (new URLSearchParams(window.location.search).get(ad) || "").trim();
       } catch (e) {
         return "";
       }
@@ -822,17 +802,14 @@
 
     function urlRolunuAl() {
       const r = urlParamAl("rol").toLowerCase();
-      if (r === "isletme" || r === "kurye") return r;
-      return null;
+      return (r === "isletme" || r === "kurye") ? r : null;
     }
 
     let aktifOda = (urlParamAl("oda") || localStorage.getItem(ODA_ANAHTARI) || VARSAYILAN_ODA)
       .toLowerCase()
       .replace(/[^a-z0-9_-]/g, "") || VARSAYILAN_ODA;
 
-    let odaSenkronAktif = false;
-    let odaZamanlayici = null;
-    let senkronMesgul = false;
+    let senkronKilit = false;
 
     function durumSinifi(durumMetni) {
       const harita = {
@@ -848,11 +825,7 @@
     function varsayilanDurum() {
       const kuryeler = {};
       VARSAYILAN_KURYELER.forEach(ad => {
-        kuryeler[ad] = {
-          musait: true,
-          teslimAdet: 0,
-          hakedis: 0
-        };
+        kuryeler[ad] = { musait: true, teslimAdet: 0, hakedis: 0 };
       });
       return {
         aktifRol: urlRolunuAl() || "isletme",
@@ -915,150 +888,106 @@
 
     let durum = yukleDurum();
 
-    function odaDurumunuGuncelle(ekNot) {
+    function durumMesajiYaz(metin, renk) {
       const el = document.getElementById("odaDurumMetni");
-      const saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      if (odaSenkronAktif) {
-        el.style.color = "var(--yesil)";
-        el.textContent = `Oda Canlı: ${aktifOda} (${ekNot || saat})`;
-      } else {
-        el.style.color = "var(--vinn-turuncu)";
-        el.textContent = `Oda: ${aktifOda} — ${ekNot || "Bağlantı deneniyor..."}`;
-      }
+      el.style.color = renk || "var(--yesil)";
+      el.textContent = metin;
     }
 
-    function uzaktanDurumUygula(uzakVeri) {
-      if (!uzakVeri || typeof uzakVeri !== "object") return false;
-      const uzakZaman = Number(uzakVeri.sonGuncelleme) || 0;
-      const yerelZaman = Number(durum.sonGuncelleme) || 0;
-      if (uzakZaman > yerelZaman) {
-        const mevcutRol = urlRolunuAl() || durum.aktifRol;
-        const mevcutSeciliKurye = durum.seciliKurye;
-        const mevcutKuryeFiltre = durum.kuryeFiltre;
-        const mevcutIsletmeFiltre = durum.isletmeFiltre;
-
-        durum = veriNormalizeEt(uzakVeri);
-        durum.aktifRol = mevcutRol;
-        if (durum.kuryeler[mevcutSeciliKurye]) {
-          durum.seciliKurye = mevcutSeciliKurye;
+    async function bulutaYaz(veriObjesi) {
+      const url = KV_BASE + encodeURIComponent(aktifOda);
+      try {
+        const resp = await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(veriObjesi)
+        });
+        if (resp.ok) {
+          const saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          durumMesajiYaz(`Canlı Bağlı • ${aktifOda} (${saat})`, "var(--yesil)");
+          return true;
         }
-        durum.kuryeFiltre = mevcutKuryeFiltre;
-        durum.isletmeFiltre = mevcutIsletmeFiltre;
-
-        localStorage.setItem(VERI_ANAHTARI + "_" + aktifOda, JSON.stringify(durum));
-        ekraniGuncelle();
-        return true;
+        durumMesajiYaz(`Bulut yazma hatası (${resp.status})`, "var(--kirmizi)");
+      } catch (e) {
+        durumMesajiYaz("İnternet / Bulut bağlantısı bekleniyor", "var(--vinn-turuncu)");
       }
       return false;
     }
 
-    async function odayaGonder(veriObjesi) {
-      if (!aktifOda) return;
-      const kanal = encodeURIComponent("vinn_kurye_room_" + aktifOda);
-      const govde = JSON.stringify({ tip: "vinn_durum", veri: veriObjesi });
-
+    async function buluttanCek(manuelMi) {
+      if (senkronKilit) return;
+      senkronKilit = true;
+      const url = KV_BASE + encodeURIComponent(aktifOda) + "?t=" + Date.now();
       try {
-        const resp = await fetch(`https://ntfy.sh/${kanal}`, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain; charset=utf-8" },
-          body: govde,
-          cache: "no-store"
-        });
-        if (resp.ok) {
-          odaSenkronAktif = true;
-          odaDurumunuGuncelle("Gönderildi");
-        }
-      } catch (e) {
-        odaSenkronAktif = false;
-        odaDurumunuGuncelle("Ağ bekleniyor");
-      }
-    }
+        const resp = await fetch(url, { method: "GET", cache: "no-store" });
+        const saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
-    async function odadanCek() {
-      if (!aktifOda || senkronMesgul) return;
-      senkronMesgul = true;
-      const kanal = encodeURIComponent("vinn_kurye_room_" + aktifOda);
-
-      try {
-        const resp = await fetch(`https://ntfy.sh/${kanal}/json?poll=1&since=all&_t=${Date.now()}`, {
-          cache: "no-store"
-        });
-        if (!resp.ok) {
-          odaSenkronAktif = false;
-          odaDurumunuGuncelle("Sunucu yanıtı: " + resp.status);
-          senkronMesgul = false;
+        if (resp.status === 404) {
+          if ((Number(durum.sonGuncelleme) || 0) > 0) {
+            await bulutaYaz(durum);
+          } else {
+            durumMesajiYaz(`Canlı Hazır • ${aktifOda} (${saat})`, "var(--yesil)");
+          }
           return;
         }
 
-        odaSenkronAktif = true;
-        const metin = await resp.text();
-        const satirlar = metin.trim().split("\n").filter(Boolean);
-        let enYeniPaket = null;
-
-        for (const satir of satirlar) {
-          try {
-            const zarf = JSON.parse(satir);
-            if (zarf.event === "message" && typeof zarf.message === "string") {
-              const icerik = JSON.parse(zarf.message);
-              if (icerik && icerik.tip === "vinn_durum" && icerik.veri) {
-                const zaman = Number(icerik.veri.sonGuncelleme) || 0;
-                if (!enYeniPaket || zaman >= (Number(enYeniPaket.sonGuncelleme) || 0)) {
-                  enYeniPaket = icerik.veri;
-                }
-              }
-            }
-          } catch (e) {}
+        if (!resp.ok) {
+          durumMesajiYaz(`Sunucu yanıtı: ${resp.status}`, "var(--vinn-turuncu)");
+          return;
         }
 
-        if (enYeniPaket) {
-          const guncellendi = uzaktanDurumUygula(enYeniPaket);
-          if (!guncellendi && (Number(durum.sonGuncelleme) || 0) > (Number(enYeniPaket.sonGuncelleme) || 0)) {
-            await odayaGonder(durum);
-          }
-        } else if ((Number(durum.sonGuncelleme) || 0) > 0) {
-          await odayaGonder(durum);
-        }
+        const uzakVeri = await resp.json();
+        const uzakZaman = Number(uzakVeri && uzakVeri.sonGuncelleme) || 0;
+        const yerelZaman = Number(durum.sonGuncelleme) || 0;
 
-        odaDurumunuGuncelle();
+        if (uzakZaman > yerelZaman) {
+          const korunanRol = urlRolunuAl() || durum.aktifRol;
+          const korunanKurye = durum.seciliKurye;
+          const korunanKuryeFiltre = durum.kuryeFiltre;
+          const korunanIsletmeFiltre = durum.isletmeFiltre;
+
+          durum = veriNormalizeEt(uzakVeri);
+          durum.aktifRol = korunanRol;
+          if (durum.kuryeler[korunanKurye]) durum.seciliKurye = korunanKurye;
+          durum.kuryeFiltre = korunanKuryeFiltre;
+          durum.isletmeFiltre = korunanIsletmeFiltre;
+
+          localStorage.setItem(VERI_ANAHTARI + "_" + aktifOda, JSON.stringify(durum));
+          ekraniGuncelle();
+          durumMesajiYaz(`Güncellendi • ${aktifOda} (${saat})`, "var(--yesil)");
+        } else if (yerelZaman > uzakZaman) {
+          await bulutaYaz(durum);
+        } else {
+          durumMesajiYaz(`Canlı Bağlı • ${aktifOda} (${saat})`, "var(--yesil)");
+        }
       } catch (e) {
-        odaSenkronAktif = false;
-        odaDurumunuGuncelle("Bağlantı hatası");
+        if (manuelMi) {
+          durumMesajiYaz("Bağlantı kurulamadı, internetini kontrol et", "var(--kirmizi)");
+        }
       } finally {
-        senkronMesgul = false;
+        senkronKilit = false;
       }
     }
 
-    async function simdiEsitle() {
-      odaDurumunuGuncelle("Eşitleniyor...");
-      await odadanCek();
-    }
-
-    function odayaBaglan() {
+    function odaDegistir() {
       const girilen = (document.getElementById("odaKoduInput").value || "")
         .trim()
         .toLowerCase()
         .replace(/[^a-z0-9_-]/g, "");
-
       aktifOda = girilen || VARSAYILAN_ODA;
       document.getElementById("odaKoduInput").value = aktifOda;
       localStorage.setItem(ODA_ANAHTARI, aktifOda);
-
       durum = yukleDurum();
       ekraniGuncelle();
-
-      if (odaZamanlayici) clearInterval(odaZamanlayici);
-      odadanCek();
-      odaZamanlayici = setInterval(odadanCek, 2000);
+      buluttanCek(true);
     }
 
     function kaydetDurum() {
       durum.sonGuncelleme = Date.now();
       try {
         localStorage.setItem(VERI_ANAHTARI + "_" + aktifOda, JSON.stringify(durum));
-      } catch (e) {
-        console.error("Kayıt hatası:", e);
-      }
-      odayaGonder(durum);
+      } catch (e) {}
+      bulutaYaz(durum);
     }
 
     window.addEventListener("storage", (olay) => {
@@ -1112,12 +1041,7 @@
       }
 
       const baslik = adres.split(",")[0].slice(0, 32) || konum;
-      durum.sablonlar.unshift({
-        baslik,
-        adres,
-        konum,
-        bolgeAdi
-      });
+      durum.sablonlar.unshift({ baslik, adres, konum, bolgeAdi });
 
       kaydetDurum();
       sablonListesiniDoldur();
@@ -1130,7 +1054,7 @@
       const uyariEl = document.getElementById("formUyari");
       if (!navigator.geolocation) {
         uyariEl.style.color = "var(--kirmizi)";
-        uyariEl.textContent = "Bu tarayıcı konum servisini desteklemiyor. Koordinat veya mahalle elle girilebilir.";
+        uyariEl.textContent = "Bu tarayıcı konum servisini desteklemiyor.";
         return;
       }
       uyariEl.style.color = "var(--vinn-lacivert)";
@@ -1145,7 +1069,7 @@
         },
         () => {
           uyariEl.style.color = "var(--kirmizi)";
-          uyariEl.textContent = "Konum izni verilmedi. Adres veya koordinat alanını elle doldurabilirsin.";
+          uyariEl.textContent = "Konum izni verilmedi. Adres veya koordinatı elle yazabilirsin.";
         }
       );
     }
@@ -1183,9 +1107,9 @@
 
       return `
         <div class="nav-satir">
-          <a class="nav-link" href="${googleUrl}" target="_blank" rel="noopener noreferrer">Google Haritalar Navigasyon</a>
+          <a class="nav-link" href="${googleUrl}" target="_blank" rel="noopener noreferrer">Google Haritalar</a>
           <a class="nav-link" href="${yandexUrl}" target="_blank" rel="noopener noreferrer">Yandex Harita</a>
-          <button type="button" class="btn-kopyala" onclick="konumKopyala('${siparis.id}')">Konum / Adres Kopyala</button>
+          <button type="button" class="btn-kopyala" onclick="konumKopyala('${siparis.id}')">Kopyala</button>
         </div>
       `;
     }
@@ -1242,11 +1166,7 @@
       if (!ad) return;
 
       if (!durum.kuryeler[ad]) {
-        durum.kuryeler[ad] = {
-          musait: true,
-          teslimAdet: 0,
-          hakedis: 0
-        };
+        durum.kuryeler[ad] = { musait: true, teslimAdet: 0, hakedis: 0 };
       }
       durum.seciliKurye = ad;
       input.value = "";
@@ -1311,7 +1231,8 @@
       document.getElementById("konumBilgisi").value = "";
       document.getElementById("kapidaOdeme").value = "0";
       document.getElementById("adresSablonSec").value = "";
-      document.getElementById("musteriAdi").focus();
+      uyariEl.style.color = "var(--yesil)";
+      uyariEl.textContent = `${yeniSiparis.id} oluşturuldu ve kurye ekranına gönderildi.`;
     }
 
     function aktifKuryeDegistir() {
@@ -1632,7 +1553,8 @@
 
     document.getElementById("odaKoduInput").value = aktifOda;
     ekraniGuncelle();
-    odayaBaglan();
+    buluttanCek(true);
+    setInterval(() => buluttanCek(false), 1500);
   </script>
 </body>
 </html>
